@@ -1,0 +1,109 @@
+
+.about-section {
+    padding: 100px 0;
+    background-color: #FFFFFF;
+
+    .section-label {
+        color: #2878C8;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+    }
+
+    .about-heading {
+        margin-bottom: 65px;
+
+        h2 {
+            color: #162660;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        p {
+            color: #64748B;
+            font-size: 15px;
+        }
+    }
+
+    .about-content {
+        h3 {
+            color: #162660;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #64748B;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+    }
+
+    .about-card {
+        height: 100%;
+        padding: 25px;
+        border-radius: 12px;
+        background-color: #F3F6FC;
+        transition: all 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(22, 38, 96, 0.08);
+        }
+
+        .about-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #DCE9FF;
+            border-radius: 10px;
+            margin-bottom: 18px;
+
+            i {
+                color: #2878C8;
+                font-size: 24px;
+            }
+        }
+
+        h5 {
+            color: #162660;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+    .about-section {
+        padding: 70px 0;
+
+        .about-content h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .about-content > div:first-child {
+            margin-bottom: 30px;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .about-section {
+        .about-heading h2 {
+            font-size: 29px;
+        }
+    }
+}

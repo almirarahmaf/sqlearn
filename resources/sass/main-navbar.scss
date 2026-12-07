@@ -1,0 +1,46 @@
+
+.navbar {
+    padding: 10px 0;
+    background-color: #162660;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+
+    .navbar-brand {
+        font-size: 26px;
+        color: #FFFFFF;
+        letter-spacing: -1px;
+
+        span {
+            color: #70B7FF;
+        }
+    }
+
+    .navbar-nav {
+        gap: 15px;
+    }
+
+    .nav-link {
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 8px 16px !important;
+        border-radius: 8px;
+        transition: color 0.3s ease;
+
+        &:hover,
+        &.active {
+            background-color: #ffffff;
+            color: #162A60;
+        }
+    }
+
+    .navbar-toggler {
+        border: none;
+        box-shadow: none;
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+    }
+}

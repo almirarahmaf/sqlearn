@@ -1,0 +1,17 @@
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+$font-family-sans-serif: 'Poppins', sans-serif;
+@import 'bootstrap/scss/bootstrap';
+
+// custom styles
+@import 'main-navbar';
+@import 'hero';
+@import 'about';
+@import 'faq';
+@import 'developer';
+@import 'credit';
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}

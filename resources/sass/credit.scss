@@ -1,0 +1,109 @@
+.credits-section {
+    padding: 110px 0;
+    background-color: #F3F6FC;
+
+    .credits-heading {
+        max-width: 650px;
+        margin: 0 auto 45px;
+
+        .section-label {
+            color: #3979C9;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            color: #162660;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        p {
+            color: #6B7280;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+    }
+
+    .credit-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        height: 100%;
+        padding: 25px;
+        background-color: #FFFFFF;
+        border-radius: 14px;
+        transition: all 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(22, 38, 96, 0.08);
+        }
+
+        .credit-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            color: #3979C9;
+            background-color: #EAF2FF;
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .credit-info {
+            h5 {
+                color: #162660;
+                font-size: 16px;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            p {
+                color: #6B7280;
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            a {
+                color: #3979C9;
+                font-size: 13px;
+                font-weight: 600;
+                text-decoration: none;
+
+                &:hover {
+                    color: #162660;
+                }
+            }
+        }
+    }
+
+    .credits-note {
+        margin-top: 40px;
+        color: #6B7280;
+        font-size: 13px;
+
+        i {
+            color: #3979C9;
+            margin-right: 5px;
+        }
+    }
+}
+
+@media (max-width: 575px) {
+    .credits-section {
+        padding: 65px 0;
+
+        .credits-heading h2 {
+            font-size: 26px;
+        }
+
+        .credit-card {
+            padding: 20px;
+        }
+    }
+}
