@@ -27,10 +27,7 @@
     {{-- Asset Credits Section --}}
     @include('components.credit')
 
-    {{-- Contact Section --}}
-
     {{-- Footer --}}
-    <footer>
-    </footer>
+    @include('components.footer')
 
 @endsection
