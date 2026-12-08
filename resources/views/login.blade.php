@@ -19,13 +19,23 @@
                     <p>Masukan email dan password untuk melanjutkan perjalanan belajar SQL Anda.</p>
                 </div>
 
-                <form action="#" method="">
+                <form action="{{ route('login.process') }}" method="POST">
+                    @csrf
+                    @if($errors->any())
+                        <div class="alert alert-danger login-alert">
+                            @foreach($errors->all() as $item)
+                                <div>{{ $item }}</div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    {{-- Email --}}
                     <div class="mb-3">
-                        <label for="email" class="form-label">
-                            Email
-                        </label>
+                        <label for="email" class="form-label">Email</label>
                         <input
                             type="email"
+                            value="{{ old('email', Cookie::get('remember_email')) }}"
+                            {{-- value="{{ old('email') }}" --}}
                             class="form-control"
                             id="email"
                             name="email"
@@ -37,9 +47,7 @@
                     {{-- Password --}}
                     
                     <div class="mb-3">
-                        <label for="password" class="form-label">
-                            Password
-                        </label>
+                        <label for="password" class="form-label">Password</label>
 
                         <div class="password-wrapper">
                             <input
@@ -72,22 +80,18 @@
                                 class="form-check-input"
                                 id="remember"
                                 name="remember"
+                                value="1"
+                                checked
                             >
-                            <label class="form-check-label" for="remember">
-                                Remember me
-                            </label>
+                            <label class="form-check-label" for="remember">Remember me</label>
                         </div>
 
-                        <a href="#" class="forgot-password">
-                            Forgot Password?
-                        </a>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
 
                     </div>
 
                     {{-- Login Button --}}
-                    <button type="submit" class="btn btn-login w-100">
-                        Login
-                    </button>
+                    <button type="submit" class="btn btn-login w-100">Login</button>
                 </form>
 
                 {{-- Register Link --}}
