@@ -3,7 +3,7 @@
 $font-family-sans-serif: 'Poppins', sans-serif;
 @import 'bootstrap/scss/bootstrap';
 
-// custom styles
+// custom styles landing page
 @import 'main-navbar';
 @import 'hero';
 @import 'about';
@@ -11,6 +11,9 @@ $font-family-sans-serif: 'Poppins', sans-serif;
 @import 'developer';
 @import 'credit';
 @import 'footer';
+
+// custom styles login page
+@import 'login';
 
 html {
     scroll-behavior: smooth;

@@ -14,12 +14,8 @@
     {{-- About Section --}}
     @include('components.about')
 
-    {{-- Features Section --}}
-
     {{-- FAQ Section --}}
     @include('components.faq')
-
-    {{-- Features Section --}}
 
     {{-- Developer Section --}}
     @include('components.developer')

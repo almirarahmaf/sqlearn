@@ -18,7 +18,7 @@
                     Latih kemampuan berpikir kritis dengan mengeksplorasi SQL melalui lima tahapan PRIMM. Pecahkan setiap tantangan, raih poin, dan buktikan kemampuanmu dalam menciptakan kueri SQL!
                 </p>
 
-                <a href="#" class="btn btn-start">
+                <a href="/login" class="btn btn-start">
                     Mulai Belajar
                     <span>&rarr;</span>
                 </a>
