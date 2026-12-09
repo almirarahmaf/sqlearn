@@ -49,23 +49,50 @@ sections.forEach(section => {
     observer.observe(section);
 });
 
-// Ikon password login
+// Ikon password login dan register
 document.addEventListener('DOMContentLoaded', function () {
+
+    // Password utama
     const passwordInput = document.getElementById('password');
     const togglePassword = document.getElementById('togglePassword');
     const eyeIcon = document.getElementById('eyeIcon');
 
-    togglePassword.addEventListener('click', function () {
-        const isPassword = passwordInput.type === 'password';
+    // Confirm password
+    const confirmPasswordInput = document.getElementById('password_confirmation');
+    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+    const confirmEyeIcon = document.getElementById('confirmEyeIcon');
 
-        passwordInput.type = isPassword ? 'text' : 'password';
 
-        eyeIcon.classList.toggle('bi-eye');
-        eyeIcon.classList.toggle('bi-eye-slash');
+    // Fungsi toggle password
+    function setupPasswordToggle(input, button, icon) {
 
-        togglePassword.setAttribute(
-            'aria-label',
-            isPassword ? 'Hide password' : 'Show password'
-        );
-    });
+        if (!input || !button || !icon) return;
+
+        button.addEventListener('click', function () {
+
+            const isPassword = input.type === 'password';
+
+            input.type = isPassword ? 'text' : 'password';
+
+            icon.classList.toggle('bi-eye');
+            icon.classList.toggle('bi-eye-slash');
+
+            button.setAttribute(
+                'aria-label',
+                isPassword ? 'Hide password' : 'Show password'
+            );
+
+        });
+    }
+
+
+    // Aktifkan kedua tombol mata
+    setupPasswordToggle(passwordInput, togglePassword, eyeIcon);
+
+    setupPasswordToggle(
+        confirmPasswordInput,
+        toggleConfirmPassword,
+        confirmEyeIcon
+    );
+
 });

@@ -12,14 +12,22 @@ class UserAccess
     {
         $user = $request->user();
 
+        // Pastikan pengguna sudah login
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Jika role sesuai, izinkan akses
         if ($user->role === $role) {
             return $next($request);
         }
 
-        if ($user->role === 'guru' || $user->role === 'siswa') {
+        // Jika role berbeda, arahkan ke dashboard sesuai role
+        if (in_array($user->role, ['guru', 'siswa'])) {
             return redirect('/dashboard-' . $user->role);
         }
 
+        // Jika role tidak dikenali
         abort(403);
     }
 }

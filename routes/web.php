@@ -8,7 +8,13 @@ use App\Http\Middleware\UserAccess;
 // Landing page
 Route::get('/', function () {
     if (Auth::check()) {
-        return redirect('/dashboard-guru');
+        if (Auth::user()->role === 'guru') {
+            return redirect()->route('dashboard.guru');
+        }
+
+        if (Auth::user()->role === 'siswa') {
+            return redirect()->route('dashboard.siswa');
+        }
     }
 
     return view('index');
@@ -16,11 +22,19 @@ Route::get('/', function () {
 
 // Halaman khusus pengunjung yang belum login
 Route::middleware('guest')->group(function () {
+    // Login
     Route::get('/login', [AuthController::class, 'login'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'loginValidation'])
         ->name('login.process');
+
+    // Register
+    Route::get('/register', [AuthController::class, 'register'])
+        ->name('register');
+
+    Route::post('/register', [AuthController::class, 'registerProcess'])
+        ->name('register.process');
 });
 
 // Halaman khusus pengguna yang sudah login

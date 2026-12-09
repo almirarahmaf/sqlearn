@@ -24,6 +24,19 @@
     background-color: #ffffff;
     border-radius: 16px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+
+    // Tambahan register
+    .form-select {
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #333;
+
+        &:focus {
+            border-color: #162660;
+            box-shadow: 0 0 0 0.2rem rgba(23, 59, 104, 0.12);
+        }
+    }
 }
 
 .login-header {
@@ -108,7 +121,6 @@
     }
 }
 
-
 .password-wrapper {
     position: relative;
 
@@ -121,16 +133,28 @@
         top: 50%;
         right: 14px;
         transform: translateY(-50%);
+
         border: none;
         background: transparent;
         color: #777;
         cursor: pointer;
+
         font-size: 18px;
         padding: 0;
 
+        transition: color 0.2s ease;
+
         &:hover {
-            background-color: #2878C8;
-            transform: translateY(-3px);
+            background: transparent;
+            color: #162660;
+            transform: translateY(-50%);
+        }
+
+        &:focus,
+        &:active {
+            background: transparent;
+            box-shadow: none;
+            outline: none;
         }
     }
 }
@@ -141,3 +165,37 @@
     text-align: center;
     border-radius: 8px;
 }
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #162660;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    padding: 8px 12px;
+    margin-bottom: 24px;
+
+    border-radius: 8px;
+    background-color: #F3F6FC;
+
+    transition: all 0.3s ease;
+
+    i {
+        font-size: 15px;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover {
+        color: #2878C8;
+        background-color: #E8EFFB;
+
+        // i {
+        //     transform: translateX(-4px);
+        // }
+    }
+}
+
