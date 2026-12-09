@@ -2,8 +2,12 @@
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
+
 use App\Http\Middleware\UserAccess;
+use App\Http\Middleware\EnsureProfileCompleted;
 
 // Landing page
 Route::get('/', function () {
@@ -39,14 +43,14 @@ Route::middleware('guest')->group(function () {
 
 // Halaman khusus pengguna yang sudah login
 // Dashboard Guru
-Route::middleware(['auth', 'role:guru'])->group(function () {
+Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function () {
     Route::get('/dashboard-guru', function () {
         return view('dashboard-guru');
     })->name('dashboard.guru');
 });
 
 // Dashboard Siswa
-Route::middleware(['auth', 'role:siswa'])->group(function () {
+Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function () {
     Route::get('/dashboard-siswa', function () {
         return view('dashboard-siswa');
     })->name('dashboard.siswa');
@@ -57,4 +61,11 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+// Halaman pelengkapan profil
+Route::middleware('auth')->group(function () {
+    Route::get('/profile/complete', [ProfileController::class, 'complete'])
+        ->name('profile.complete');
 
+    Route::post('/profile/complete', [ProfileController::class, 'store'])
+    ->name('profile.store');
+});

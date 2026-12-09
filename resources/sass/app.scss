@@ -15,6 +15,9 @@ $font-family-sans-serif: 'Poppins', sans-serif;
 // custom styles login page
 @import 'login';
 
+// custom style complete profile
+@import 'profile-complete';
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;

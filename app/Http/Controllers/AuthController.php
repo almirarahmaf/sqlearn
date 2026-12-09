@@ -93,7 +93,15 @@ class AuthController extends Controller
                 Cookie::queue(Cookie::forget('remember_email'));
             }
 
-            if (Auth::user()->role === 'siswa') {
+            $user = Auth::user();
+
+            // Periksa kelengkapan profil
+            if (!$user->profile || !$user->profile->profile_completed_at) {
+                return redirect()->route('profile.complete');
+            }
+
+            // Arahkan berdasarkan role
+            if ($user->role === 'siswa') {
                 return redirect('/dashboard-siswa');
             }
 

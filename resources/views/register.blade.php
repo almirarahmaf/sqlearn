@@ -1,5 +1,7 @@
 @extends('layouts.main')
 
+@section('title', 'SQLearn - Register')
+
 @section('content')
     {{-- Navbar --}}
     @include('components.auth-navbar')

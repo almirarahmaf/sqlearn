@@ -35,9 +35,9 @@
                         <i class="bi bi-robot"></i>
                     </div>
                     <div class="credit-info">
-                        <h5>Ilustrasi Maskot</h5>
-                        <p>Dibuat oleh: Nama Kreator</p>
-                        <a href="#" target="_blank">Lihat Sumber <i class="bi bi-arrow-up-right"></i></a>
+                        <h5>Ilustrasi Avatar</h5>
+                        <p>Dibuat oleh: Yan Liu</p>
+                        <a href="https://www.figma.com/community/file/973666076795769237" target="_blank">Lihat Sumber <i class="bi bi-arrow-up-right"></i></a>
                     </div>
                 </div>
             </div>
