@@ -44,14 +44,14 @@ Route::middleware('guest')->group(function () {
 // Halaman khusus pengguna yang sudah login
 // Dashboard Guru
 Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function () {
-    Route::get('/dashboard-guru', function () {
+    Route::get('/dashboard/guru', function () {
         return view('dashboard-guru');
     })->name('dashboard.guru');
 });
 
 // Dashboard Siswa
 Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function () {
-    Route::get('/dashboard-siswa', function () {
+    Route::get('/dashboard/siswa', function () {
         return view('dashboard-siswa');
     })->name('dashboard.siswa');
 });

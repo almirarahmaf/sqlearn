@@ -64,10 +64,10 @@ class ProfileController extends Controller
 
         // Arahkan ke dashboard sesuai role
         if (Auth::user()->role === 'siswa') {
-            return redirect('/dashboard-siswa');
+            return redirect(route('dashboard.siswa'));
         }
 
-        return redirect('/dashboard-guru');
+        return redirect(route('dashboard.guru'));
     }
 
 }

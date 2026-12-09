@@ -24,7 +24,7 @@ class UserAccess
 
         // Jika role berbeda, arahkan ke dashboard sesuai role
         if (in_array($user->role, ['guru', 'siswa'])) {
-            return redirect('/dashboard-' . $user->role);
+            return redirect('/dashboard/' . $user->role);
         }
 
         // Jika role tidak dikenali

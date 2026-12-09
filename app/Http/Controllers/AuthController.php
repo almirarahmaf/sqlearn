@@ -102,10 +102,10 @@ class AuthController extends Controller
 
             // Arahkan berdasarkan role
             if ($user->role === 'siswa') {
-                return redirect('/dashboard-siswa');
+                return redirect(route('dashboard.siswa'));
             }
 
-            return redirect('/dashboard-guru');
+            return redirect(route('dashboard.guru'));
         }
 
         return redirect('/login')
@@ -131,6 +131,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/login');
+        return redirect(route('login'));
     }
 }
