@@ -3,7 +3,7 @@
     <div class="container">
 
         {{-- Logo --}}
-        <a class="navbar-brand fw-bold" href="/">
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}">
             SQLearn<span>.</span>
         </a>
 

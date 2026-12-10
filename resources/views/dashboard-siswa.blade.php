@@ -5,7 +5,7 @@
 @section('content')
 
     {{-- Navbar --}}
-    {{-- @include('components.dashboard-navbar') --}}
+    @include('components.siswa-navbar')
 
     {{-- Dashboard Section --}}
     <section class="dashboard-section">

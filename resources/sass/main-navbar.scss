@@ -44,3 +44,61 @@
         }
     }
 }
+
+
+// Profile Dropdown
+.profile-dropdown {
+
+    .profile-button {
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+
+        &::after {
+            display: none;
+        }
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+
+    .profile-avatar {
+        width: 42px;
+        height: 42px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #70B7FF;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+
+    .dropdown-menu {
+        min-width: 180px;
+        margin-top: 12px;
+        padding: 8px;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+        .dropdown-item {
+            padding: 10px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: #f0f4ff;
+            }
+        }
+
+        .dropdown-divider {
+            margin: 5px 0;
+        }
+    }
+}

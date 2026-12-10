@@ -1,9 +1,8 @@
-
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
 
         {{-- Logo --}}
-        <a class="navbar-brand fw-bold" href="#beranda">
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}">
             SQLearn<span>.</span>
         </a>
 
