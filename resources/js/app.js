@@ -49,63 +49,83 @@ sections.forEach(section => {
     observer.observe(section);
 });
 
-// Ikon password login dan register
+// Fungsi toggle password
+function setupPasswordToggle(inputId, buttonId, iconId) {
 
- // Ikon password login, register, dan edit profile
+    const input = document.getElementById(inputId);
+    const button = document.getElementById(buttonId);
+    const icon = document.getElementById(iconId);
+
+    if (!input || !button || !icon) return;
+
+    button.addEventListener('click', function () {
+
+        const isPassword = input.type === 'password';
+
+        input.type = isPassword ? 'text' : 'password';
+
+        icon.classList.toggle('bi-eye');
+        icon.classList.toggle('bi-eye-slash');
+
+        button.setAttribute(
+            'aria-label',
+            isPassword ? 'Hide password' : 'Show password'
+        );
+
+    });
+}
+
+
+// Aktifkan ikon password
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Password saat ini (Edit Profile)
-    const currentPasswordInput = document.getElementById('current_password');
-    const toggleCurrentPassword = document.getElementById('toggleCurrentPassword');
-    const currentEyeIcon = document.getElementById('currentEyeIcon');
+    // Login, Register, dan Edit Profile
+    setupPasswordToggle('password', 'togglePassword', 'eyeIcon');
 
-    // Password utama (Login/Register/Edit Profile)
-    const passwordInput = document.getElementById('password');
-    const togglePassword = document.getElementById('togglePassword');
-    const eyeIcon = document.getElementById('eyeIcon');
-
-    // Confirm password (Register/Edit Profile)
-    const confirmPasswordInput = document.getElementById('password_confirmation');
-    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
-    const confirmEyeIcon = document.getElementById('confirmEyeIcon');
-
-
-    // Fungsi toggle password
-    function setupPasswordToggle(input, button, icon) {
-
-        if (!input || !button || !icon) return;
-
-        button.addEventListener('click', function () {
-
-            const isPassword = input.type === 'password';
-
-            input.type = isPassword ? 'text' : 'password';
-
-            icon.classList.toggle('bi-eye');
-            icon.classList.toggle('bi-eye-slash');
-
-            button.setAttribute(
-                'aria-label',
-                isPassword ? 'Hide password' : 'Show password'
-            );
-
-        });
-    }
-
-
-    // Aktifkan tombol mata
     setupPasswordToggle(
-        currentPasswordInput,
-        toggleCurrentPassword,
-        currentEyeIcon
+        'password_confirmation',
+        'toggleConfirmPassword',
+        'confirmEyeIcon'
     );
 
-    setupPasswordToggle(passwordInput, togglePassword, eyeIcon);
+    setupPasswordToggle(
+        'current_password',
+        'toggleCurrentPassword',
+        'currentEyeIcon'
+    );
+
+    // Reset Password
+    setupPasswordToggle('password', 'toggleResetPassword', 'resetPasswordEyeIcon');
 
     setupPasswordToggle(
-        confirmPasswordInput,
-        toggleConfirmPassword,
-        confirmEyeIcon
+        'password_confirmation',
+        'toggleConfirmResetPassword',
+        'confirmResetPasswordEyeIcon'
+    );
+
+});
+
+// Ikon password halaman Reset Password
+document.addEventListener('DOMContentLoaded', function () {
+
+    const resetPasswordInput = document.getElementById('password');
+    const toggleResetPassword = document.getElementById('toggleResetPassword');
+    const resetPasswordEyeIcon = document.getElementById('resetPasswordEyeIcon');
+
+    const confirmResetPasswordInput = document.getElementById('password_confirmation');
+    const toggleConfirmResetPassword = document.getElementById('toggleConfirmResetPassword');
+    const confirmResetPasswordEyeIcon = document.getElementById('confirmResetPasswordEyeIcon');
+
+    setupPasswordToggle(
+        resetPasswordInput,
+        toggleResetPassword,
+        resetPasswordEyeIcon
+    );
+
+    setupPasswordToggle(
+        confirmResetPasswordInput,
+        toggleConfirmResetPassword,
+        confirmResetPasswordEyeIcon
     );
 
 });

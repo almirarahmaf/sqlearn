@@ -2,9 +2,12 @@
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Mail;
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ForgotPasswordController;
+use App\Http\Controllers\ResetPasswordController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -24,7 +27,7 @@ Route::get('/', function () {
     return view('index');
 })->name('home');
 
-// Halaman khusus pengunjung yang belum login
+// Halaman khusus user yang belum login
 Route::middleware('guest')->group(function () {
     // Login
     Route::get('/login', [AuthController::class, 'login'])
@@ -39,6 +42,20 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/register', [AuthController::class, 'registerProcess'])
         ->name('register.process');
+
+    // Forgot password
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'create'])
+        ->name('password.request');
+
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])
+        ->name('password.email');
+
+    // Reset Password
+    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])
+        ->name('password.reset');
+
+    Route::post('/reset-password', [ResetPasswordController::class, 'store'])
+        ->name('password.reset.process');
 });
 
 // Halaman khusus pengguna yang sudah login
@@ -83,4 +100,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/profile/complete', [ProfileController::class, 'store'])
     ->name('profile.store');
+});
+
+Route::get('/test-email', function () {
+    Mail::raw('Halo! Ini adalah email pengujian dari SQLearn.', function ($message) {
+        $message->to('almirarahma2004@gmail.com')
+                ->subject('Tes Email SQLearn');
+    });
+
+    return 'Email berhasil dikirim!';
 });
