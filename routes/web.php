@@ -63,6 +63,12 @@ Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function (
     //Proses update profile
     Route::put('/profile/update', [ProfileController::class, 'update'])
     ->name('profile.update');
+
+    // Proses update password
+
+    Route::put('/password/update', [ProfileController::class, 'updatePassword'])
+        ->name('update.password');
+
 });
 
 // Logout

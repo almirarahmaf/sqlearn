@@ -50,14 +50,21 @@ sections.forEach(section => {
 });
 
 // Ikon password login dan register
+
+ // Ikon password login, register, dan edit profile
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Password utama
+    // Password saat ini (Edit Profile)
+    const currentPasswordInput = document.getElementById('current_password');
+    const toggleCurrentPassword = document.getElementById('toggleCurrentPassword');
+    const currentEyeIcon = document.getElementById('currentEyeIcon');
+
+    // Password utama (Login/Register/Edit Profile)
     const passwordInput = document.getElementById('password');
     const togglePassword = document.getElementById('togglePassword');
     const eyeIcon = document.getElementById('eyeIcon');
 
-    // Confirm password
+    // Confirm password (Register/Edit Profile)
     const confirmPasswordInput = document.getElementById('password_confirmation');
     const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
     const confirmEyeIcon = document.getElementById('confirmEyeIcon');
@@ -86,7 +93,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // Aktifkan kedua tombol mata
+    // Aktifkan tombol mata
+    setupPasswordToggle(
+        currentPasswordInput,
+        toggleCurrentPassword,
+        currentEyeIcon
+    );
+
     setupPasswordToggle(passwordInput, togglePassword, eyeIcon);
 
     setupPasswordToggle(
@@ -98,7 +111,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // Memilih avatar di halaman edit profile
-
 document.addEventListener('DOMContentLoaded', function () {
 
     // Mengambil elemen yang dibutuhkan
