@@ -1,0 +1,262 @@
+
+.edit-profile {
+    min-height: calc(100vh - 80px);
+    padding: 70px 20px;
+    background-color: #F3F6FC;
+
+    .container {
+        max-width: 850px;
+    }
+
+    // Header
+    .edit-profile-header {
+        text-align: center;
+        margin-bottom: 35px;
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #162660;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #777;
+            font-size: 14px;
+        }
+    }
+
+    // Form
+    form {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 12px 40px rgba(36, 65, 120, 0.08);
+    }
+
+    .form-label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #263858;
+        margin-bottom: 12px;
+    }
+
+    // Avatar Preview
+    .avatar-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .avatar-preview {
+        width: 130px;
+        height: 130px;
+        padding: 0px;
+        border-radius: 50%;
+        background: #f1f5ff;
+        border: 3px solid #dce6fb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+
+    // Tombol Ganti Avatar
+    .btn-change-avatar {
+        padding: 9px 18px;
+        border: 1px solid #3156a6;
+        border-radius: 10px;
+        background: #fff;
+        color: #3156a6;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s ease;
+
+        &:hover {
+            background: #162660;
+            color: #fff;
+        }
+    }
+
+    // Input
+    .form-control {
+        padding: 13px 16px;
+        border-radius: 12px;
+        border-color: #e1e6ef;
+
+        &:focus {
+            border-color: #3156a6;
+            box-shadow: 0 0 0 3px rgba(49, 86, 166, 0.12);
+        }
+
+        &[readonly] {
+            background-color: #f5f7fc;
+            color: #778196;
+            cursor: not-allowed;
+        }
+    }
+
+    // Tombol Simpan
+    .btn-save-profile {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: #162660;
+        color: #fff;
+        font-weight: 600;
+        transition: 0.25s ease;
+
+        &:hover {
+            background: #2878C8;
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// Modal Avatar
+#avatarModal {
+
+    .modal-content {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        padding: 22px 25px;
+        border-bottom: 1px solid #edf0f6;
+
+        .modal-title {
+            color: #162660;
+            font-weight: 700;
+            font-size: 19px;
+        }
+    }
+
+    .modal-body {
+        padding: 25px;
+        background: #fbfcff;
+    }
+
+    .avatar-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 15px;
+
+        .avatar-option {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 10px;
+            border: 2px solid #edf0f6;
+            border-radius: 16px;
+            background: #fff;
+            cursor: pointer;
+            transition: 0.25s ease;
+
+            &:hover {
+                border-color: #9db5ed;
+                transform: translateY(-3px);
+            }
+
+            &:has(input:checked) {
+                border-color: #3156a6;
+                // background: #f1f5ff;
+            }
+
+            input {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                accent-color: #3156a6;
+            }
+
+            img {
+                width: 75px;
+                height: 75px;
+                object-fit: contain;
+            }
+
+            span {
+                color: #344563;
+                font-size: 12px;
+                font-weight: 600;
+                text-align: center;
+            }
+        }
+    }
+
+    .modal-footer {
+        padding: 18px 25px;
+    }
+
+    .btn-modal-cancel,
+    .btn-modal-select {
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: 0.25s ease;
+    }
+
+    .btn-modal-cancel {
+        border: 1px solid #dce2ec;
+        background: #fff;
+        color: #526078;
+
+        &:hover {
+            background: #f3f6fc;
+        }
+    }
+
+    .btn-modal-select {
+        border: none;
+        background: #162660;
+        color: #fff;
+
+        &:hover {
+            background: #2878C8;
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 576px) {
+    .edit-profile {
+        padding: 40px 15px;
+
+        form {
+            padding: 24px 18px;
+        }
+
+        .edit-profile-header h1 {
+            font-size: 24px;
+        }
+
+        .avatar-preview {
+            width: 110px;
+            height: 110px;
+        }
+    }
+
+    #avatarModal {
+        .modal-body {
+            padding: 18px;
+        }
+
+        .avatar-list {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}

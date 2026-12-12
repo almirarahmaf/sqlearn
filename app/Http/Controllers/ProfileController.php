@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 use App\Models\Avatar;
 use App\Models\Profile;
-use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class ProfileController extends Controller
 {
@@ -28,7 +30,7 @@ class ProfileController extends Controller
         return view('profile-complete', compact('avatars'));
     }
 
-
+    // Proses complete profile
     public function store(Request $request)
     {
         $user = Auth::user();
@@ -68,6 +70,58 @@ class ProfileController extends Controller
         }
 
         return redirect(route('dashboard.guru'));
+    }
+
+    // Menampilakn halaman edit profile
+    public function edit() 
+    {
+        $user = Auth::user();
+        $profile = $user->profile;
+        $profile?->load('avatar');
+        $avatars = Avatar::where('is_active', true)->get();
+        
+        return view('edit-profile', compact(
+            'user',
+            'profile',
+            'avatars'
+        ));
+    }
+
+
+    // Memperbarui profil siswa
+    public function update(Request $request)
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $profile = $user->profile;
+
+        // Validasi data
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'avatar_id' => 'required|exists:avatars,id',
+            'school_name' => 'required|string|max:255',
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'avatar_id.required' => 'Silakan pilih avatar.',
+            'avatar_id.exists' => 'Avatar yang dipilih tidak valid.',
+            'school_name.required' => 'Nama sekolah wajib diisi.',
+        ]);
+
+        // Update nama pengguna
+        $user->update([
+            'name' => $validated['name'],
+        ]);
+
+        // Update profil
+        $profile->update([
+            'avatar_id' => $validated['avatar_id'],
+            'school_name' => $validated['school_name'],
+        ]);
+
+        return redirect()
+            ->route('edit.profile')
+            ->with('success', 'Profil berhasil diperbarui!');
     }
 
 }

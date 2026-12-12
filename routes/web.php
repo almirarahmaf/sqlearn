@@ -49,11 +49,20 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     })->name('dashboard.guru');
 });
 
-// Dashboard Siswa
+// Siswa
 Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function () {
+    // Menampilkan dashboard siswa
     Route::get('/dashboard/siswa', function () {
         return view('dashboard-siswa');
     })->name('dashboard.siswa');
+
+    // Menampilkan halaman edit profile
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])
+    ->name('edit.profile');
+
+    //Proses update profile
+    Route::put('/profile/update', [ProfileController::class, 'update'])
+    ->name('profile.update');
 });
 
 // Logout

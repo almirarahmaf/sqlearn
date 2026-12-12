@@ -96,3 +96,46 @@ document.addEventListener('DOMContentLoaded', function () {
     );
 
 });
+
+// Memilih avatar di halaman edit profile
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Mengambil elemen yang dibutuhkan
+    const avatarPreview = document.getElementById('selected-avatar');
+    const avatarIdInput = document.getElementById('avatar_id');
+    const confirmButton = document.getElementById('confirm-avatar');
+
+    const avatarOptions = document.querySelectorAll(
+        'input[name="selected_avatar"]'
+    );
+
+    // Tombol Pilih Avatar
+    confirmButton.addEventListener('click', function () {
+
+        // Mencari avatar yang dipilih
+        const selectedAvatar = document.querySelector(
+            'input[name="selected_avatar"]:checked'
+        );
+
+        // Jika belum memilih avatar
+        if (!selectedAvatar) {
+            alert('Silakan pilih avatar terlebih dahulu.');
+            return;
+        }
+
+        // Mengubah gambar preview
+        avatarPreview.src = selectedAvatar.dataset.image;
+        avatarPreview.alt = selectedAvatar.dataset.name;
+
+        // Mengubah ID avatar yang akan dikirim ke server
+        avatarIdInput.value = selectedAvatar.value;
+
+        // Menutup modal Bootstrap
+        const modalElement = document.getElementById('avatarModal');
+        const modalInstance = bootstrap.Modal.getInstance(modalElement);
+
+        modalInstance.hide();
+    });
+
+});
