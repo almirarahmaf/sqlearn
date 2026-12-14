@@ -1,0 +1,74 @@
+.guru-layout {
+    min-height: 100vh;
+    background-color: #F3F6FC;
+}
+
+/* Main Wrapper */
+.guru-wrapper {
+    min-height: 100vh;
+    margin-left: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.guru-navbar {
+    min-height: 75px;
+    padding: 12px 30px;
+    background-color: #FFFFFF;
+    border-bottom: 2px solid #E8ECF5;
+    display: flex;
+    align-items: center;
+
+    .navbar-brand {
+        color: #162660;
+        font-size: 23px;
+
+        span {
+            color: #7089E8;
+        }
+    }
+
+    /* Toggle Sidebar */
+    .sidebar-toggle {
+        display: none;
+        border: none;
+        color: #162660;
+        font-size: 25px;
+        padding: 5px 10px;
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+}
+
+/* Dashboard Content */
+.guru-content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+
+    .guru-wrapper {
+        margin-left: 0;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .guru-navbar {
+        width: 100%;
+        padding: 12px 16px;
+    }
+
+    .guru-content {
+        width: 100%;
+    }
+
+}

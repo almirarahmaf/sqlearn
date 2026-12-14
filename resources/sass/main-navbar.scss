@@ -1,10 +1,14 @@
-
 .navbar {
     padding: 10px 0;
     background-color: #162660;
     position: sticky;
     top: 0;
     z-index: 1030;
+
+    // .container-fluid {
+    //     padding-left: 12px;
+    //     padding-right: 12px;
+    // }
 
     .navbar-brand {
         font-size: 26px;
@@ -99,6 +103,40 @@
 
         .dropdown-divider {
             margin: 5px 0;
+        }
+    }
+}
+
+.guru-navbar {
+    .sidebar-toggle {
+        display: none;
+        border: none;
+        color: #162660;
+        font-size: 25px;
+        padding: 5px 10px;
+
+        &:focus {
+            box-shadow: none;
+        }
+    }
+
+    .guru-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: 0;
+        color: #162660;
+        font-size: 17px;
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .guru-navbar {
+        .sidebar-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
     }
 }

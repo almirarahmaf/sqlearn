@@ -1,32 +1,25 @@
+
 @extends('layouts.main')
 
 @section('title', 'Dashboard Guru')
 
 @section('content')
 
-    {{-- Navbar --}}
-    {{-- @include('components.dashboard-navbar') --}}
+    {{-- Sidebar --}}
+    @include('components.guru-sidebar')
 
-    {{-- Dashboard Section --}}
-    <section class="dashboard-section">
-        <div class="container">
+    {{-- Main Wrapper --}}
+    <div class="guru-wrapper">
 
-            <div class="dashboard-card">
+        {{-- Navbar --}}
+        @include('components.guru-navbar')
 
-                <div class="dashboard-header">
-                    <h2>Selamat Datang, {{ Auth::user()->name }}</h2>
-                    <p>Ini adalah halaman dashboard untuk guru. Anda dapat mengelola materi, melihat statistik siswa, dan banyak lagi.</p>
-                </div>
+        {{-- Dashboard Content --}}
+        @include('components.guru-dashboard-section')
 
-                {{-- Dashboard Content --}}
-                <div class="dashboard-content">
-                    {{-- Tambahkan konten dashboard di sini --}}
-                </div>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit">Logout</button>
-                </form>
-            </div>
+    </div>
 
-        </div>
-    </section>
+    {{-- Sidebar Overlay --}}
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+@endsection

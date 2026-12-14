@@ -19,9 +19,11 @@ function setActiveLink(id) {
 }
 
 // Klik logo SQLearn
-navbarBrand.addEventListener('click', function () {
-    setActiveLink('beranda');
-});
+if (navbarBrand) {
+    navbarBrand.addEventListener('click', function () {
+        setActiveLink('beranda');
+    });
+}
 
 // Klik menu navbar
 navLinks.forEach(link => {
@@ -170,4 +172,28 @@ document.addEventListener('DOMContentLoaded', function () {
         modalInstance.hide();
     });
 
+});
+
+// Guru Sidebar Toggle
+document.addEventListener('DOMContentLoaded', function () {
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const guruSidebar = document.getElementById('guruSidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    if (sidebarToggle && guruSidebar && sidebarOverlay) {
+
+        sidebarToggle.addEventListener('click', function () {
+            guruSidebar.classList.toggle('show');
+            sidebarOverlay.classList.toggle('show');
+
+            const isOpen = guruSidebar.classList.contains('show');
+            sidebarToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        sidebarOverlay.addEventListener('click', function () {
+            guruSidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+            sidebarToggle.setAttribute('aria-expanded', 'false');
+        });
+    }
 });

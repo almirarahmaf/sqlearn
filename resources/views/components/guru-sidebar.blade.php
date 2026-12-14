@@ -1,0 +1,78 @@
+
+<aside class="guru-sidebar" id="guruSidebar">
+
+    {{-- Sidebar Header --}}
+    <div class="sidebar-header">
+        <a href="{{ route('dashboard.guru') }}" class="sidebar-brand">
+            <span>SQLearn</span>
+        </a>
+    </div>
+
+    {{-- Sidebar Menu --}}
+    <div class="sidebar-menu">
+
+        {{-- Menu Utama --}}
+        <div class="sidebar-group">
+            <p class="sidebar-heading">UTAMA</p>
+
+            <a href="{{ route('dashboard.guru') }}" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+        </div>
+
+        {{-- Menu Manajemen --}}
+        <div class="sidebar-group">
+            <p class="sidebar-heading">MANAJEMEN</p>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-people"></i>
+                <span>Data Siswa</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-book"></i>
+                <span>Pembelajaran</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-journal-text"></i>
+                <span>Tugas dan Evaluasi</span>
+            </a>
+        </div>
+
+        {{-- Menu Monitoring --}}
+        <div class="sidebar-group">
+            <p class="sidebar-heading">MONITORING</p>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-graph-up"></i>
+                <span>Analisis Pembelajaran</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-trophy"></i>
+                <span>Leaderboard</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-award"></i>
+                <span>Badge</span>
+            </a>
+        </div>
+
+    </div>
+
+    {{-- Sidebar Footer --}}
+    <div class="sidebar-footer">
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+
+            <button type="submit" class="sidebar-link">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Keluar</span>
+            </button>
+        </form>
+    </div>
+
+</aside>

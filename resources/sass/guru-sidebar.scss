@@ -1,0 +1,139 @@
+.guru-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background-color: #162660;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px;
+    z-index: 1050;
+    overflow-y: auto;
+
+    /* Sidebar Header */
+    .sidebar-header {
+        padding: 0 12px;
+        margin-bottom: 40px;
+
+        .sidebar-brand {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 25px;
+            font-weight: 700;
+
+            // span {
+            //     color: #8EA5FF;
+            // }
+        }
+    }
+
+    /* Sidebar Menu */
+    .sidebar-menu {
+        flex: 1;
+    }
+
+    .sidebar-group {
+        margin-bottom: 28px;
+    }
+
+    .sidebar-heading {
+        font-size: 11px;
+        font-weight: 600;
+        color: #AAB8E8;
+        letter-spacing: 1px;
+        padding: 0 12px;
+        margin-bottom: 12px;
+    }
+
+    /* Sidebar Link */
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 12px;
+        margin-bottom: 5px;
+        border-radius: 10px;
+        color: #DCE3FF;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+
+        i {
+            font-size: 18px;
+        }
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+        }
+
+        &.active {
+            background-color: #FFFFFF;
+            color: #162660;
+            font-weight: 600;
+        }
+    }
+
+    .sidebar-footer {
+        margin-top: auto;
+
+        form {
+            width: 100%;
+        }
+
+        .sidebar-link {
+            width: 100%;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            color: red;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.12);
+                color: #FFFFFF;
+            }
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+
+    .guru-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .guru-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .guru-wrapper {
+        margin-left: 0;
+    }
+
+    .guru-navbar {
+
+        .sidebar-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 1040;
+        display: none;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+
