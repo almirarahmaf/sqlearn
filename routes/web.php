@@ -59,8 +59,9 @@ Route::middleware('guest')->group(function () {
 });
 
 // Halaman khusus pengguna yang sudah login
-// Dashboard Guru
+// Guru
 Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function () {
+    // Menampilakn dashboard guru
     Route::get('/dashboard/guru', function () {
         return view('dashboard-guru');
     })->name('dashboard.guru');
@@ -73,16 +74,20 @@ Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function (
         return view('dashboard-siswa');
     })->name('dashboard.siswa');
 
+});
+
+// Guru dan Siswa
+Route::middleware(['auth', 'profile.completed'])->group(function () {
+
     // Menampilkan halaman edit profile
     Route::get('/profile/edit', [ProfileController::class, 'edit'])
-    ->name('edit.profile');
+        ->name('edit.profile');
 
-    //Proses update profile
+    // Proses update profile
     Route::put('/profile/update', [ProfileController::class, 'update'])
-    ->name('profile.update');
+        ->name('profile.update');
 
     // Proses update password
-
     Route::put('/password/update', [ProfileController::class, 'updatePassword'])
         ->name('update.password');
 

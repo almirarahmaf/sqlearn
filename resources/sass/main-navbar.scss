@@ -108,12 +108,19 @@
 }
 
 .guru-navbar {
+    .container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
     .sidebar-toggle {
         display: none;
         border: none;
         color: #162660;
         font-size: 25px;
         padding: 5px 10px;
+        margin-left: 0;
+        padding-left: 0;
 
         &:focus {
             box-shadow: none;
@@ -132,7 +139,15 @@
 }
 
 @media (max-width: 991.98px) {
+    .navbar-toggler{
+        padding-right: 0;
+    }
+
     .guru-navbar {
+        .container-fluid {
+            padding-right: 10px;
+        }
+
         .sidebar-toggle {
             display: inline-flex;
             align-items: center;
