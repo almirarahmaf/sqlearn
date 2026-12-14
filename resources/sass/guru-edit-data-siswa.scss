@@ -1,0 +1,152 @@
+.edit-data-siswa-section {
+    min-height: calc(100vh - 80px);
+    background-color: #F3F6FC;
+
+    h4 {
+        color: #162660;
+        font-size: 22px;
+    }
+
+    p {
+        color: #777777;
+        font-size: 14px;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        color: #2878C8;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+
+        padding: 8px 12px;
+        margin-bottom: 10px;
+
+        border-radius: 8px;
+        background-color: #F3F6FC;
+
+        transition: all 0.3s ease;
+
+        i {
+            font-size: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        &:hover {
+            color: #2878C8;
+            background-color: #E8EFFB;
+
+            // i {
+            //     transform: translateX(-4px);
+            // }
+        }
+    }
+
+    // Form Card
+    .student-edit-card {
+        // max-width: 850px;
+        margin: 0 auto;
+        padding: 40px;
+        background-color: #FFFFFF;
+        border-radius: 24px;
+        box-shadow: 0 12px 40px rgba(36, 65, 120, 0.08);
+    }
+
+    // Form Label
+    .form-label {
+        display: block;
+        margin-bottom: 9px;
+        color: #263858;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    // Form Input
+    .form-control {
+        min-height: 46px;
+        padding: 11px 14px;
+        border: 1px solid #DCE3F0;
+        border-radius: 12px;
+        color: #263858;
+        font-size: 14px;
+
+        &:focus {
+            border-color: #2878C8;
+            box-shadow: 0 0 0 3px rgba(40, 120, 200, 0.1);
+        }
+
+        &::placeholder {
+            color: #A0A8B8;
+        }
+    }
+
+    // Helper Text
+    small {
+        display: block;
+        margin-top: 8px;
+        color: #8A94A6;
+        font-size: 12px;
+    }
+
+    // Form Actions
+    .student-edit-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 35px;
+        padding-top: 25px;
+        border-top: 1px solid #EDF0F6;
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel {
+            color: #64748B;
+            background-color: #FFFFFF;
+            border: 1px solid #DCE3F0;
+
+            &:hover {
+                color: #162660;
+                background-color: #F3F6FC;
+            }
+        }
+
+        .btn-save {
+            color: #FFFFFF;
+            background-color: #162660;
+            border: 1px solid #162660;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 767.98px) {
+    .edit-data-siswa-section {
+        padding: 25px 15px;
+
+        .student-edit-card {
+            padding: 25px 20px;
+        }
+
+        .student-edit-actions {
+            flex-direction: column-reverse;
+
+            .btn {
+                width: 100%;
+            }
+        }
+    }
+}

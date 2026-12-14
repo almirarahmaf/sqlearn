@@ -1,5 +1,5 @@
-<section class="edit-profile">
-    <div class="container">
+<section class="edit-profile {{ $user->role === 'guru' ? 'edit-profile-guru' : 'edit-profile-siswa' }}">
+    <div class="container-fluid">
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show"
                 role="alert">
@@ -19,8 +19,8 @@
 
             {{-- Header --}}
             <div class="edit-profile-header">
-                <h1>Edit Profile</h1>
-                <p>Perbarui informasi profile akun SQLearn kamu.</p>
+                <h1>Edit Profil</h1>
+                <p>Perbarui informasi profil akun SQLearn kamu.</p>
             </div>
 
             {{-- Avatar --}}
@@ -81,18 +81,39 @@
                     Email
                 </label>
 
-                <input
-                    type="email"
-                    class="form-control"
-                    id="email"
-                    value="{{ $user->email }}"
-                    readonly
-                >
+                @if ($user->role === 'guru')
+                    {{-- Email Guru Bisa Diubah --}}
+                    <input
+                        type="email"
+                        class="form-control @error('email') is-invalid @enderror"
+                        id="email"
+                        name="email"
+                        placeholder="Masukkan email"
+                        value="{{ old('email', $user->email) }}"
+                        required
+                    >
 
-                <small class="text-muted">
-                    <i class="bi bi-lock"></i>
-                    Email tidak dapat diubah.
-                </small>
+                    @error('email')
+                        <div class="text-danger mt-2">
+                            {{ $message }}
+                        </div>
+                    @enderror
+
+                @else
+                    {{-- Email Siswa Tidak Bisa Diubah --}}
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        value="{{ $user->email }}"
+                        readonly
+                    >
+
+                    <small class="text-muted">
+                        <i class="bi bi-lock"></i>
+                        Email tidak dapat diubah.
+                    </small>
+                @endif
             </div>
 
             

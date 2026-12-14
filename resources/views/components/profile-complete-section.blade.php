@@ -81,7 +81,7 @@
             {{-- Tombol Simpan --}}
             <button type="submit" class="btn-submit">
                 Simpan Profil
-                <i class="bi bi-arrow-right"></i>
+                {{-- <i class="bi bi-arrow-right"></i> --}}
             </button>
 
         </form>

@@ -1,12 +1,8 @@
 
 .edit-profile {
     min-height: calc(100vh - 80px);
-    padding: 70px 20px;
+    padding: 70px 30px;
     background-color: #F3F6FC;
-
-    .container {
-        max-width: 850px;
-    }
 
     // Header
     .edit-profile-header {
@@ -35,7 +31,7 @@
     }
 
     .form-label {
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 600;
         color: #263858;
         margin-bottom: 12px;
@@ -88,9 +84,10 @@
 
     // Input
     .form-control {
-        padding: 13px 16px;
+        padding: 11px 14px;
         border-radius: 12px;
         border-color: #e1e6ef;
+        font-size: 14px;
 
         &:focus {
             border-color: #3156a6;
@@ -106,7 +103,6 @@
 
     // Tombol Simpan
     .btn-save-profile {
-        width: 100%;
         padding: 14px;
         border: none;
         border-radius: 12px;
@@ -114,11 +110,29 @@
         color: #fff;
         font-weight: 600;
         transition: 0.25s ease;
+        font-size: 14px;
 
         &:hover {
             background: #2878C8;
             transform: translateY(-2px);
         }
+    }
+}
+
+// Khusus siswa
+.edit-profile-siswa {
+    form {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+}
+
+// Khusus guru
+.edit-profile-guru {
+    form {
+        width: 100%;
+        max-width: none;
+        margin: 0;
     }
 }
 

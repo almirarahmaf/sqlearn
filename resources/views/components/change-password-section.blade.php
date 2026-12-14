@@ -1,5 +1,5 @@
-<section class="change-password">
-    <div class="container">
+<section class="change-password {{ $user->role === 'guru' ? 'change-password-guru' : 'change-password-siswa' }}">
+    <div class="container-fluid">
 
         @if (session('password_success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">

@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ResetPasswordController;
+use App\Http\Controllers\StudentController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -65,6 +66,26 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     Route::get('/dashboard/guru', function () {
         return view('dashboard-guru');
     })->name('dashboard.guru');
+
+    // Menampilkan data siswa
+    Route::get('/data-siswa', [StudentController::class, 'index'])
+    ->name('data.siswa');
+
+    // Menampilkan detail data siswa
+    Route::get('/data-siswa/{student}', [StudentController::class, 'show'])
+    ->name('detail.data.siswa');
+
+    // Menampilkan edit Data Siswa
+    Route::get('/data-siswa/{student}/edit', [StudentController::class, 'edit'])
+        ->name('edit.data.siswa');
+
+    // Proses edit data siswa
+    Route::put('/data-siswa/{student}', [StudentController::class, 'update'])
+        ->name('update.data.siswa');
+
+    // Hapus Data Siswa
+    Route::delete('/data-siswa/{student}', [StudentController::class, 'destroy'])
+        ->name('hapus.data.siswa');
 });
 
 // Siswa

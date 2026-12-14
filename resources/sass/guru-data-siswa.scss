@@ -1,0 +1,261 @@
+
+.data-siswa-section {
+    min-height: calc(100vh - 80px);
+    background-color: #F3F6FC;
+
+    // Page Header
+    h4 {
+        color: #162660;
+        font-size: 22px;
+    }
+
+    p {
+        color: #777777;
+        font-size: 14px;
+    }
+
+    // Search Card
+    .student-search-card {
+        padding: 24px;
+        background-color: #FFFFFF;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(36, 65, 120, 0.06);
+        margin-bottom: 15px;
+
+        .form-control {
+            min-height: 43px;
+            padding: 10px 14px;
+            border: 1px solid #DCE3F0;
+            border-radius: 10px;
+            color: #263858;
+            font-size: 14px;
+
+            &:focus {
+                border-color: #2878C8;
+                box-shadow: 0 0 0 3px rgba(40, 120, 200, 0.1);
+            }
+
+            &::placeholder {
+                color: #A0A8B8;
+            }
+        }
+
+        .btn {
+            min-height: 43px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-search {
+            color: #FFFFFF;
+            background-color: #162660;
+            border: 1px solid #162660;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+
+        .btn-reset {
+            color: #64748B;
+            background-color: #FFFFFF;
+            border: 1px solid #DCE3F0;
+
+            &:hover {
+                color: #162660;
+                background-color: #F3F6FC;
+            }
+        }
+    }
+
+    // Table Card
+    .student-table-card {
+        padding: 20px;
+        background-color: #FFFFFF;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(36, 65, 120, 0.06);
+    }
+
+    // Student Table
+    .student-table {
+        margin-bottom: 0;
+        color: #263858;
+        font-size: 14px;
+        white-space: nowrap;
+
+        thead {
+            th {
+                padding: 16px 14px;
+                color: #162660;
+                background-color: #F1F5FF;
+                font-weight: 700;
+                border-bottom: 1px solid #DCE6FB;
+            }
+        }
+
+        tbody {
+            td {
+                padding: 16px 14px;
+                border-bottom: 1px solid #EDF0F6;
+                vertical-align: middle;
+            }
+
+            tr {
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: #F8FAFF;
+                }
+
+                &:last-child td {
+                    border-bottom: none;
+                }
+            }
+        }
+    }
+
+    // Action Buttons
+    .student-actions {
+        .btn {
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-detail {
+            color: #2878C8;
+            background-color: #EEF5FF;
+            border: 1px solid #D5E6FF;
+
+            &:hover {
+                color: #FFFFFF;
+                background-color: #2878C8;
+            }
+        }
+
+        .btn-edit {
+            color: #B7791F;
+            background-color: #FFF8E8;
+            border: 1px solid #F6E5B5;
+
+            &:hover {
+                color: #FFFFFF;
+                background-color: #D69E2E;
+            }
+        }
+
+        .btn-delete {
+            color: #D14343;
+            background-color: #FFF0F0;
+            border: 1px solid #F8D0D0;
+
+            &:hover {
+                color: #FFFFFF;
+                background-color: #D14343;
+            }
+        }
+    }
+
+    // Empty State
+    .student-table tbody td[colspan="6"] {
+        color: #8A94A6;
+        padding: 35px 15px;
+    }
+
+    // Pagination
+    .pagination {
+        gap: 5px;
+
+        .page-link {
+            color: #162660;
+            border: 1px solid #DCE3F0;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: none;
+        }
+
+        .page-item.active .page-link {
+            color: #FFFFFF;
+            background-color: #162660;
+            border-color: #162660;
+        }
+
+        .page-item.disabled .page-link {
+            color: #A0A8B8;
+            background-color: #F8FAFC;
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 767.98px) {
+    .data-siswa-section {
+        padding: 25px 15px;
+
+        .student-search-card {
+            padding: 18px;
+
+            .row > div:last-child {
+                margin-top: 5px;
+            }
+        }
+
+        .student-table-card {
+            padding: 12px;
+        }
+
+        .student-table {
+            font-size: 13px;
+
+            th,
+            td {
+                padding: 12px 10px;
+            }
+        }
+
+        .student-actions {
+            gap: 5px !important;
+
+            .btn {
+                padding: 6px 9px;
+                font-size: 12px;
+            }
+        }
+    }
+}
+
+// Pagination
+.pagination {
+    gap: 5px;
+
+    .page-link {
+        color: #162660;
+        border: 1px solid #DCE3F0;
+        border-radius: 8px;
+        font-size: 13px;
+        box-shadow: none;
+        transition: all 0.2s ease;
+
+        &:hover {
+            color: #2878C8;
+            background-color: #F1F5FF;
+        }
+    }
+
+    .page-item.active .page-link {
+        color: #FFFFFF;
+        background-color: #162660;
+        border-color: #162660;
+    }
+
+    .page-item.disabled .page-link {
+        color: #A0A8B8;
+        background-color: #F8FAFC;
+    }
+}

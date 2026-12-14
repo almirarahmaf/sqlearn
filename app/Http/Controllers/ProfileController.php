@@ -88,8 +88,7 @@ class ProfileController extends Controller
         ));
     }
 
-
-    // Memperbarui profil siswa
+    // Memperbarui profil pengguna
     public function update(Request $request)
     {
         /** @var User $user */
@@ -97,22 +96,38 @@ class ProfileController extends Controller
 
         $profile = $user->profile;
 
-        // Validasi data
-        $validated = $request->validate([
+        // Aturan validasi dasar
+        $rules = [
             'name' => 'required|string|max:255',
             'avatar_id' => 'required|exists:avatars,id',
             'school_name' => 'required|string|max:255',
-        ], [
+        ];
+
+        // Validasi email khusus guru
+        if ($user->role === 'guru') {
+            $rules['email'] = 'required|email|unique:users,email,' . $user->id;
+        }
+
+        // Validasi data
+        $validated = $request->validate($rules, [
             'name.required' => 'Nama lengkap wajib diisi.',
             'avatar_id.required' => 'Silakan pilih avatar.',
             'avatar_id.exists' => 'Avatar yang dipilih tidak valid.',
             'school_name.required' => 'Nama sekolah wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah digunakan oleh pengguna lain.',
         ]);
 
         // Update nama pengguna
-        $user->update([
-            'name' => $validated['name'],
-        ]);
+        $user->name = $validated['name'];
+
+        // Update email hanya untuk guru
+        if ($user->role === 'guru') {
+            $user->email = $validated['email'];
+        }
+
+        $user->save();
 
         // Update profil
         $profile->update([

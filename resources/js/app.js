@@ -105,6 +105,18 @@ document.addEventListener('DOMContentLoaded', function () {
         'confirmResetPasswordEyeIcon'
     );
 
+    setupPasswordToggle(
+        'password',
+        'toggleStudentPassword',
+        'studentPasswordEyeIcon'
+    );
+
+    setupPasswordToggle(
+        'password_confirmation',
+        'toggleStudentConfirmPassword',
+        'studentConfirmEyeIcon'
+    );
+
 });
 
 // Ikon password halaman Reset Password

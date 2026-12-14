@@ -15,7 +15,8 @@
         <div class="sidebar-group">
             <p class="sidebar-heading">UTAMA</p>
 
-            <a href="{{ route('dashboard.guru') }}" class="sidebar-link">
+            <a href="{{ route('dashboard.guru') }}"
+                class="sidebar-link {{ request()->routeIs('dashboard.guru') ? 'active' : '' }}">
                 <i class="bi bi-grid"></i>
                 <span>Dashboard</span>
             </a>
@@ -25,7 +26,8 @@
         <div class="sidebar-group">
             <p class="sidebar-heading">MANAJEMEN</p>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('data.siswa') }}"
+                class="sidebar-link {{ request()->routeIs('data.siswa', 'detail.data.siswa', 'edit.data.siswa', 'update.data.siswa') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Data Siswa</span>
             </a>
