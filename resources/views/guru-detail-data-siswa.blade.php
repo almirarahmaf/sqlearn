@@ -1,7 +1,7 @@
 
 @extends('layouts.main')
 
-@section('title', 'SQLearn - Data Siswa')
+@section('title', 'SQLearn - Detail Data Siswa')
 
 @section('content')
 

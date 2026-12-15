@@ -22,7 +22,7 @@ class StudentController extends Controller
                     });
                 });
             })
-            // ->oldest()
+            ->latest()
             ->paginate(20)
             ->withQueryString();
 

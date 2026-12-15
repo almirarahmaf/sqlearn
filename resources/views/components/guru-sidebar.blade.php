@@ -41,6 +41,13 @@
                 <i class="bi bi-journal-text"></i>
                 <span>Tugas dan Evaluasi</span>
             </a>
+
+            <a href="{{ route('avatar') }}"
+                class="sidebar-link {{ request()->routeIs('avatar', 'tambah.avatar', 'edit.avatar') ? 'active' : '' }}">
+
+                <i class="bi bi-person-bounding-box"></i>
+                <span>Avatar</span>
+            </a>
         </div>
 
         {{-- Menu Monitoring --}}

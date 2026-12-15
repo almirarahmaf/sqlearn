@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\AvatarController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -86,6 +87,34 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     // Hapus Data Siswa
     Route::delete('/data-siswa/{student}', [StudentController::class, 'destroy'])
         ->name('hapus.data.siswa');
+
+    // Menampilkan data avatar
+    Route::get('/avatar', [AvatarController::class, 'index'])
+            ->name('avatar');
+
+    // Menampilkan tambah avatar
+    Route::get('/avatar/tambah', [AvatarController::class, 'create'])
+    ->name('tambah.avatar');
+
+    // Proses menambahkan avatar
+    Route::post('/avatar/tambah', [AvatarController::class, 'store'])
+        ->name('avatar.proses');
+    
+    // Menampilkan edit avatar
+    Route::get('/avatar/{avatar}/edit', [AvatarController::class, 'edit'])
+        ->name('edit.avatar');
+
+    // Proses edit avatar
+    Route::put('/avatar/{avatar}', [AvatarController::class, 'update'])
+        ->name('update.avatar');
+
+    // Hapus avatar
+    Route::delete('/avatar/{avatar}', [AvatarController::class, 'destroy'])
+        ->name('hapus.avatar');
+
+    // Mengubah status avatar
+    Route::patch('/avatar/{avatar}/status', [AvatarController::class, 'toggleStatus'])
+        ->name('status.avatar');
 });
 
 // Siswa
