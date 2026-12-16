@@ -4,7 +4,7 @@
     {{-- Sidebar Header --}}
     <div class="sidebar-header">
         <a href="{{ route('dashboard.guru') }}" class="sidebar-brand">
-            <span>SQLearn</span>
+            SQLearn<span>.</span>
         </a>
     </div>
 
