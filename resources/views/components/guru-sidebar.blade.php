@@ -48,6 +48,13 @@
                 <i class="bi bi-person-bounding-box"></i>
                 <span>Avatar</span>
             </a>
+
+            <a href="{{ route('badge') }}" 
+                class="sidebar-link {{ request()->routeIs('badge', 'tambah.badge', 'edit.badge') ? 'active' : '' }}">
+                
+                <i class="bi bi-award"></i>
+                <span>Badge</span>
+            </a>
         </div>
 
         {{-- Menu Monitoring --}}
@@ -64,10 +71,6 @@
                 <span>Leaderboard</span>
             </a>
 
-            <a href="#" class="sidebar-link">
-                <i class="bi bi-award"></i>
-                <span>Badge</span>
-            </a>
         </div>
 
     </div>

@@ -241,3 +241,36 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+
+// Preview gambar pada halaman Tambah dan Edit Badge
+document.addEventListener('DOMContentLoaded', function () {
+    const imageInput = document.getElementById('image');
+    const previewImage = document.getElementById('previewImage');
+    const previewPlaceholder = document.getElementById('previewPlaceholder');
+
+    if (!imageInput || !previewImage || !previewPlaceholder) return;
+
+    let previewUrl = null;
+
+    imageInput.addEventListener('change', function () {
+        const file = this.files[0];
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        if (file) {
+            previewUrl = URL.createObjectURL(file);
+
+            previewImage.src = previewUrl;
+            previewImage.style.display = 'block';
+            previewPlaceholder.style.display = 'none';
+        } else {
+            previewImage.style.display = 'none';
+            previewImage.removeAttribute('src');
+            previewPlaceholder.style.display = 'block';
+        }
+    });
+});

@@ -103,7 +103,6 @@
                     <i class="bi bi-images"></i>
                     <h5>Belum Ada Avatar</h5>
                     <p>
-                        Belum ada avatar yang ditambahkan.
                         Silakan tambahkan avatar baru.
                     </p>
                 </div>

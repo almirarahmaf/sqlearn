@@ -10,6 +10,7 @@ use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AvatarController;
+use App\Http\Controllers\BadgeController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -115,6 +116,30 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     // Mengubah status avatar
     Route::patch('/avatar/{avatar}/status', [AvatarController::class, 'toggleStatus'])
         ->name('status.avatar');
+
+    // Menampilkan data badge
+    Route::get('/badge', [BadgeController::class, 'index'])
+        ->name('badge');
+
+    // Menampilkan tambah badge
+    Route::get('/badge/tambah', [BadgeController::class, 'create'])
+        ->name('tambah.badge');
+
+    // Proses menambahkan badge
+    Route::post('/badge/tambah', [BadgeController::class, 'store'])
+        ->name('badge.proses');
+
+    // Menampilkan edit badge
+    Route::get('/badge/{badge}/edit', [BadgeController::class, 'edit'])
+        ->name('edit.badge');
+
+    // Proses edit badge
+    Route::put('/badge/{badge}', [BadgeController::class, 'update'])
+        ->name('update.badge');
+
+    // Hapus badge
+    Route::delete('/badge/{badge}', [BadgeController::class, 'destroy'])
+        ->name('hapus.badge');
 });
 
 // Siswa
