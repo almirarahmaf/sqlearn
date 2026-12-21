@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
@@ -34,5 +35,25 @@ class User extends Authenticatable
     public function profile(): HasOne
     {
         return $this->hasOne(Profile::class);
+    }
+
+    public function courses(): HasMany
+    {
+        return $this->hasMany(Course::class);
+    }
+
+    public function studentSandbox(): HasOne
+    {
+        return $this->hasOne(StudentSandbox::class);
+    }
+
+    public function levelProgress(): HasMany
+    {
+        return $this->hasMany(StudentLevelProgress::class);
+    }
+
+    public function challengeAnswers(): HasMany
+    {
+        return $this->hasMany(StudentChallengeAnswer::class);
     }
 }
