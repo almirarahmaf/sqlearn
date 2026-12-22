@@ -114,7 +114,7 @@
 
                             <label for="name" class="form-label">
                                 Nama Badge
-                                <span class="text-danger">*</span>
+                                {{-- <span class="text-danger">*</span> --}}
                             </label>
 
                             <input

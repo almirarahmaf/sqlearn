@@ -33,7 +33,7 @@
             </a>
 
             <a href="{{ route('course') }}"
-                class="sidebar-link {{ request()->routeIs('course', 'tambah.course', 'deatil.course') ? 'active' : '' }}">
+                class="sidebar-link {{ request()->routeIs('course', 'tambah.course', 'detail.course', 'tambah.level') ? 'active' : '' }}">
 
                 <i class="bi bi-book"></i>
                 <span>Course</span>

@@ -1,0 +1,693 @@
+// Daftar Level pada Detail Course
+.course-level-section {
+    margin-top: 30px;
+
+    .level-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 22px;
+
+        h5 {
+            color: #162660;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .btn {
+            background-color: #162660;
+            border-color: #162660;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+    }
+
+    .level-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .level-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E8ECF4;
+        border-radius: 14px;
+        padding: 20px;
+        transition: all 0.2s ease;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(22, 38, 96, 0.07);
+        }
+    }
+
+    .level-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+
+        .level-number {
+            background-color: #EAF3FF;
+            color: #2468B5;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .level-badge-image,
+        .level-badge-placeholder {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .level-badge-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #F3F6FC;
+            color: #9AA5B8;
+            border-radius: 10px;
+            font-size: 23px;
+        }
+    }
+
+    .level-card-body {
+        min-height: 95px;
+
+        h6 {
+            color: #162660;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+    }
+
+    .level-card-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid #EEF0F5;
+
+        .btn {
+            flex: 1;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-level-detail {
+            color: #2878C8;
+            background-color: #EDF5FF;
+            border: 1px solid #D5E8FA;
+
+            &:hover {
+                color: #FFFFFF;
+                background-color: #2878C8;
+            }
+        }
+
+        .btn-level-edit {
+            color: #B7791F;
+            background-color: #FFF8E8;
+            border: 1px solid #F6E5B5;
+
+            &:hover {
+                color: #FFFFFF;
+                background-color: #D69E2E;
+            }
+        }
+
+        .btn-level-delete {
+            color: #D14343;
+            background-color: #FFF0F0;
+            border: 1px solid #F8D0D0;
+
+            &:hover {
+                color: #FFFFFF;
+                background-color: #D14343;
+            }
+        }
+    }
+
+    .level-empty {
+        grid-column: 1 / -1;
+        background-color: #FFFFFF;
+        border: 1px dashed #D8DFEA;
+        border-radius: 14px;
+        padding: 45px 20px;
+        text-align: center;
+
+        i {
+            color: #A6B2C5;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        h6 {
+            color: #162660;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+    }
+}
+
+// Manajemen Level
+.guru-level-section {
+    padding: 30px;
+    background-color: #F3F6FC;
+    min-height: calc(100vh - 70px);
+
+    // Back Link
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #2878C8;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background-color: #FFFFFF;
+        transition: all 0.3s ease;
+
+        i {
+            font-size: 15px;
+        }
+
+        &:hover {
+            color: #2878C8;
+            background-color: #E8EFFB;
+        }
+    }
+
+    // Header
+    .level-form-header {
+        margin-bottom: 28px;
+
+        h4 {
+            color: #162660;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 14px;
+            margin: 0;
+        }
+    }
+
+    // Form Card
+    .level-form-card {
+        background-color: #FFFFFF;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+
+        .form-label {
+            color: #162660;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px 14px;
+            border: 1px solid #E1E6F0;
+            border-radius: 8px;
+            font-size: 14px;
+
+            &:focus {
+                border-color: #70B7FF;
+                box-shadow: 0 0 0 3px rgba(112, 183, 255, 0.15);
+            }
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+    }
+
+    // Form Actions
+    .level-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        border-top: 1px solid #EDF0F5;
+        margin-top: 30px;
+        padding-top: 22px;
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-light {
+            color: #64748B;
+            background-color: #FFFFFF;
+            border: 1px solid #DCE3F0;
+
+            &:hover {
+                color: #162660;
+                background-color: #F3F6FC;
+            }
+        }
+
+        .btn-primary {
+            color: #FFFFFF;
+            background-color: #162660;
+            border: 1px solid #162660;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+    }
+}
+
+// Detail Level
+.guru-level-detail-section {
+    padding: 30px;
+    background-color: #F3F6FC;
+    min-height: calc(100vh - 70px);
+
+    // Back Link
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #2878C8;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background-color: #FFFFFF;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background-color: #E8EFFB;
+        }
+    }
+
+    // Header
+    .level-detail-header {
+        margin-bottom: 25px;
+
+        h4 {
+            color: #162660;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 14px;
+            margin: 0;
+        }
+    }
+
+    // Detail Card
+    .level-detail-card {
+        background-color: #FFFFFF;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+        margin-bottom: 30px;
+    }
+
+    .level-detail-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 25px;
+
+        .level-number {
+            display: inline-block;
+            padding: 6px 12px;
+            color: #2468B5;
+            background-color: #EAF3FF;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h5 {
+            color: #162660;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+    }
+
+    // Badge
+    .level-detail-badge {
+        min-width: 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+
+        img,
+        .badge-placeholder {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .badge-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #F3F6FC;
+            border-radius: 12px;
+
+            i {
+                color: #9AA5B8;
+                font-size: 32px;
+            }
+        }
+
+        span {
+            color: #526581;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+    }
+
+    // Learning Objective
+    .level-detail-objective {
+        margin-top: 25px;
+        padding-top: 22px;
+        border-top: 1px solid #EDF0F5;
+
+        h6 {
+            color: #162660;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+    }
+
+    // Mission Section
+    .level-mission-section {
+        .mission-header {
+            margin-bottom: 20px;
+
+            h5 {
+                color: #162660;
+                font-size: 19px;
+                font-weight: 700;
+                margin-bottom: 6px;
+            }
+
+            p {
+                color: #7A8499;
+                font-size: 13px;
+                margin: 0;
+            }
+        }
+
+        .mission-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mission-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            background-color: #FFFFFF;
+            border: 1px solid #E9EDF5;
+            border-radius: 12px;
+        }
+
+        .mission-card-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            .mission-number {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+                color: #2468B5;
+                background-color: #EAF3FF;
+                border-radius: 9px;
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            h6 {
+                color: #162660;
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 5px;
+            }
+
+            p {
+                color: #8A93A5;
+                font-size: 12px;
+                margin: 0;
+            }
+        }
+
+        .mission-status {
+            flex-shrink: 0;
+            padding: 6px 10px;
+            color: #8A93A5;
+            background-color: #F3F6FC;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    }
+}
+
+// Edit Level
+.guru-level-edit-section {
+    padding: 30px;
+    background-color: #F3F6FC;
+    min-height: calc(100vh - 70px);
+
+    // Back Link
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #2878C8;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background-color: #FFFFFF;
+        transition: all 0.3s ease;
+
+        i {
+            font-size: 15px;
+        }
+
+        &:hover {
+            color: #2878C8;
+            background-color: #E8EFFB;
+        }
+    }
+
+    .level-header {
+        margin-bottom: 28px;
+
+        h4 {
+            color: #162660;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 14px;
+            margin: 0;
+        }
+    }
+
+    .level-form-card {
+        background-color: #FFFFFF;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+
+        .form-label {
+            color: #162660;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px 14px;
+            border: 1px solid #E1E6F0;
+            border-radius: 8px;
+            font-size: 14px;
+
+            &:focus {
+                border-color: #70B7FF;
+                box-shadow: 0 0 0 3px rgba(112, 183, 255, 0.15);
+            }
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            color: #64748B;
+            background-color: #FFFFFF;
+            border: 1px solid #DCE3F0;
+
+            &:hover {
+                color: #162660;
+                background-color: #F3F6FC;
+            }
+        }
+
+        .btn-primary {
+            color: #FFFFFF;
+            background-color: #162660;
+            border: 1px solid #162660;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 991px) {
+    .course-level-section {
+        .level-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 576px) {
+    .course-level-section {
+        .level-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .level-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .guru-level-detail-section {
+        padding: 20px 15px;
+
+        .level-detail-card {
+            padding: 20px;
+        }
+
+        .level-detail-main {
+            flex-direction: column;
+        }
+
+        .level-detail-badge {
+            flex-direction: row;
+        }
+
+        .mission-card {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    .guru-level-edit-section {
+        padding: 20px 15px;
+
+        .level-form-card {
+            padding: 20px;
+        }
+    }
+}

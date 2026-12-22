@@ -82,9 +82,15 @@ class CourseController extends Controller
         // Memastikan course milik guru yang sedang login
         abort_if($course->user_id !== Auth::id(), 403);
 
+        // Mengambil data level berdasarkan course
         $course->loadCount('levels');
 
-        return view('guru-course-detail', compact('course'));
+        $levels = $course->levels()
+            ->with('badge')
+            ->orderBy('order')
+            ->get();
+
+        return view('guru-course-detail', compact('course', 'levels'));
     }
 
     // Menampilkan form edit course

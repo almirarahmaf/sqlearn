@@ -12,6 +12,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AvatarController;
 use App\Http\Controllers\BadgeController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\LevelController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -170,6 +171,29 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     Route::delete('/course/{course}', [CourseController::class, 'destroy'])
         ->name('hapus.course');
     
+    // Menampilkan tambah level
+    Route::get('/course/{course}/level/tambah', [LevelController::class, 'create'])
+        ->name('tambah.level');
+
+    // Proses tambah level
+    Route::post('/course/{course}/level/tambah', [LevelController::class, 'store'])
+        ->name('level.proses');
+
+    // Menampilkan detail level
+    Route::get('/course/{course}/level/{level}', [LevelController::class, 'show'])
+        ->name('detail.level');
+
+    // Menampilkan edit level
+    Route::get('/course/{course}/level/{level}/edit', [LevelController::class, 'edit'])
+        ->name('edit.level');
+    
+    // Proses edit level
+    Route::put('/course/{course}/level/{level}', [LevelController::class, 'update'])
+        ->name('update.level');
+
+    // Hapus level
+    Route::delete('/course/{course}/level/{level}', [LevelController::class, 'destroy'])
+        ->name('hapus.level');
 });
 
 // Siswa

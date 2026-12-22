@@ -547,17 +547,33 @@
         .course-list {
             grid-template-columns: 1fr;
         }
+
+        .course-form-card {
+            padding: 18px;
+        }
+
+        .course-form-actions {
+            flex-wrap: wrap;
+
+            .btn {
+                flex: 1;
+            }
+        }
     }
 
-    .course-form-card {
-        padding: 18px;
-    }
+    .guru-level-section {
+        padding: 20px 15px;
 
-    .course-form-actions {
-        flex-wrap: wrap;
+        .level-form-card {
+            padding: 20px 15px;
+        }
 
-        .btn {
-            flex: 1;
+        .level-form-actions {
+            flex-direction: column-reverse;
+
+            .btn {
+                width: 100%;
+            }
         }
     }
 }

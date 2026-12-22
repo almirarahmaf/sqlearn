@@ -113,7 +113,7 @@
 
                             <label for="title" class="form-label">
                                 Judul Course
-                                <span class="text-danger">*</span>
+                                {{-- <span class="text-danger">*</span> --}}
                             </label>
 
                             <input
@@ -161,7 +161,7 @@
 
                             <label for="status" class="form-label">
                                 Status Course
-                                <span class="text-danger">*</span>
+                                {{-- <span class="text-danger">*</span> --}}
                             </label>
 
                             <select
