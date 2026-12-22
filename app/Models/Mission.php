@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\MissionContent;
 
 class Mission extends Model
 {
@@ -28,5 +29,10 @@ class Mission extends Model
     public function queries(): HasMany
     {
         return $this->hasMany(MissionQuery::class)->orderBy('order');
+    }
+
+    public function contents(): HasMany
+    {
+        return $this->hasMany(MissionContent::class)->orderBy('order');
     }
 }

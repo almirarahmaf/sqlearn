@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 use App\Models\Course;
 use App\Models\Badge;
@@ -58,7 +59,27 @@ class LevelController extends Controller
         ]);
 
         // Menyimpan level
-        $course->levels()->create($validated);
+        $level = DB::transaction(function () use ($course, $validated) {
+            $level = $course->levels()->create($validated);
+
+            $missionTypes = [
+                'predict',
+                'run',
+                'investigate',
+                'modify',
+                'make',
+            ];
+
+            foreach ($missionTypes as $index => $type) {
+                $level->missions()->create([
+                    'type' => $type,
+                    'description' => null,
+                    'order' => $index + 1,
+                ]);
+            }
+
+            return $level;
+        });
 
         return redirect()
             ->route('detail.course', $course->id)

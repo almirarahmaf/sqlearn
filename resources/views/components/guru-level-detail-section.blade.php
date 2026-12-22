@@ -108,9 +108,22 @@
                             </div>
                         </div>
 
-                        <span class="mission-status">
-                            {{ $mission ? 'Sudah dibuat' : 'Belum dibuat' }}
-                        </span>
+                        <div class="mission-card-actions">
+                            @if ($mission)
+                                <a href="{{ route('detail.mission', [$course->id, $level->id, $mission->id]) }}"
+                                    class="btn-mission-detail">
+                                    {{-- <i class="bi bi-eye"></i> --}}
+                                    Detail
+                                </a>
+                                <a href="{{ route('edit.mission', [$course->id, $level->id, $mission->id]) }}"
+                                    class="btn-mission-edit">
+                                    {{-- <i class="bi bi-pencil-square"></i> --}}
+                                    Edit
+                                </a>
+                            @else
+                                <span class="mission-status">Belum dibuat</span>
+                            @endif
+                        </div>
                     </div>
                 @endforeach
 

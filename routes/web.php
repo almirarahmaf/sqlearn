@@ -13,6 +13,7 @@ use App\Http\Controllers\AvatarController;
 use App\Http\Controllers\BadgeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LevelController;
+use App\Http\Controllers\MissionController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -194,6 +195,18 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     // Hapus level
     Route::delete('/course/{course}/level/{level}', [LevelController::class, 'destroy'])
         ->name('hapus.level');
+
+    // Menampilkan detail misi
+    Route::get('/course/{course}/level/{level}/mission/{mission}', [MissionController::class, 'show'])
+        ->name('detail.mission');
+
+    // Menampilkan edit misi
+    Route::get('/course/{course}/level/{level}/mission/{mission}/edit', [MissionController::class, 'edit'])
+        ->name('edit.mission');
+
+    // Proses edit misi
+    Route::put('/course/{course}/level/{level}/mission/{mission}', [MissionController::class, 'update'])
+        ->name('update.mission');
 });
 
 // Siswa
