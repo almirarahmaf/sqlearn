@@ -11,6 +11,7 @@ use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AvatarController;
 use App\Http\Controllers\BadgeController;
+use App\Http\Controllers\CourseController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -140,6 +141,35 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     // Hapus badge
     Route::delete('/badge/{badge}', [BadgeController::class, 'destroy'])
         ->name('hapus.badge');
+
+    // Menampilkan data course
+    Route::get('/course', [CourseController::class, 'index'])
+        ->name('course');
+
+    // Menampilkan tambah course
+    Route::get('/course/tambah', [CourseController::class, 'create'])
+        ->name('tambah.course');
+
+    // Proses menambahkan course
+    Route::post('/course/tambah', [CourseController::class, 'store'])
+        ->name('course.proses');
+
+    // Menampilkan detail course
+    Route::get('/course/{course}', [CourseController::class, 'show'])
+        ->name('detail.course');
+
+    // Menampilkan edit course
+    Route::get('/course/{course}/edit', [CourseController::class, 'edit'])
+        ->name('edit.course');
+
+    // Proses edit course
+    Route::put('/course/{course}', [CourseController::class, 'update'])
+        ->name('update.course');
+
+    // Hapus course
+    Route::delete('/course/{course}', [CourseController::class, 'destroy'])
+        ->name('hapus.course');
+    
 });
 
 // Siswa

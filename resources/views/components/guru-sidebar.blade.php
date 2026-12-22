@@ -32,9 +32,11 @@
                 <span>Data Siswa</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('course') }}"
+                class="sidebar-link {{ request()->routeIs('course', 'tambah.course', 'deatil.course') ? 'active' : '' }}">
+
                 <i class="bi bi-book"></i>
-                <span>Pembelajaran</span>
+                <span>Course</span>
             </a>
 
             <a href="#" class="sidebar-link">
