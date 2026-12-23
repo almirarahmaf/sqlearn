@@ -85,7 +85,7 @@
                     <div class="course-detail-actions">
                         <a href="{{ route('edit.course', $course->id) }}"
                             class="btn btn-edit">
-                            <i class="bi bi-pencil-square me-1"></i>
+                            {{-- <i class="bi bi-pencil-square me-1"></i> --}}
                             Edit Course
                         </a>
                     </div>

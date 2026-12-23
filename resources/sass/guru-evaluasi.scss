@@ -1,0 +1,673 @@
+.guru-evaluasi-section {
+    padding: 30px;
+    background-color: #F3F6FC;
+    min-height: calc(100vh - 70px);
+
+    // Header
+    .evaluasi-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 28px;
+
+        h4 {
+            color: #162660;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .btn {
+            background-color: #162660;
+            border-color: #162660;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+
+        .evaluasi-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            form {
+                margin: 0;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 9px 14px;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 600;
+                white-space: nowrap;
+                transition: all 0.2s ease;
+            }
+
+            .btn-publish {
+                background-color: #EAF3FF;
+                color: #2463A9;
+                border: 1px solid #C9DDF8;
+
+                &:hover {
+                    background-color: #162660;
+                    color: #194F8C;
+                }
+            }
+
+            .btn-unpublish {
+                background-color: #FFF0F0;
+                color: #D14343;
+                border: 1px solid #F8D0D0;
+
+                &:hover {
+                    background-color: #FFE0E0;
+                    color: #B92F2F;
+                }
+            }
+        }
+    }
+
+    // Evaluation List
+    .evaluasi-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    // Evaluation Card
+    .evaluasi-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-color: #FFFFFF;
+        border: 1px solid #E9EDF5;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 6px 18px rgba(22, 38, 96, 0.09);
+            transform: translateY(-3px);
+        }
+
+        .evaluasi-card-body {
+            padding: 18px;
+        }
+
+        .evaluasi-card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+
+            h5 {
+                color: #162660;
+                font-size: 16px;
+                font-weight: 700;
+                margin: 0;
+            }
+
+            .evaluasi-status {
+                flex-shrink: 0;
+                display: inline-block;
+                padding: 5px 10px;
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 600;
+
+                &.status-draft {
+                    color: #B7791F;
+                    background-color: #FFF8E8;
+                }
+
+                &.status-published {
+                    color: #237A50;
+                    background-color: #E8F7EF;
+                }
+            }
+        }
+
+        .evaluasi-description {
+            color: #8A93A5;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+        }
+
+        .evaluasi-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid #EDF0F5;
+
+            span {
+                color: #8A93A5;
+                font-size: 12px;
+
+                i {
+                    margin-right: 7px;
+                    color: #2878C8;
+                }
+            }
+        }
+
+        .evaluasi-card-actions {
+            display: flex;
+            gap: 8px;
+            padding: 0 18px 18px;
+
+            > a,
+            > form {
+                flex: 1;
+                min-width: 0;
+            }
+
+            > form {
+                margin: 0;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 7px 10px;
+                border-radius: 7px;
+                font-size: 12px;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            .btn-detail {
+                color: #2878C8;
+                background-color: #EDF5FF;
+                border: 1px solid #D5E8FA;
+
+                &:hover {
+                    color: #FFFFFF;
+                    background-color: #2878C8;
+                }
+            }
+
+            .btn-edit {
+                color: #B7791F;
+                background-color: #FFF8E8;
+                border: 1px solid #F6E5B5;
+
+                &:hover {
+                    color: #FFFFFF;
+                    background-color: #D69E2E;
+                }
+            }
+
+            .btn-delete {
+                color: #D14343;
+                background-color: #FFF0F0;
+                border: 1px solid #F8D0D0;
+
+                &:hover {
+                    color: #FFFFFF;
+                    background-color: #D14343;
+                }
+            }
+        }
+    }
+
+    // Empty State
+    .evaluasi-empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 55px 20px;
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+
+        i {
+            font-size: 48px;
+            color: #B8C4D9;
+        }
+
+        h5 {
+            color: #162660;
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        p {
+            color: #8A93A5;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+    }
+
+    // Back Link
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #2878C8;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px 12px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        background-color: #FFFFFF;
+        transition: all 0.3s ease;
+
+        i {
+            font-size: 15px;
+        }
+
+        &:hover {
+            color: #2878C8;
+            background-color: #E8EFFB;
+        }
+    }
+
+    // Form Card
+    .evaluasi-form-card {
+        background: #FFFFFF;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+
+        .form-label {
+            color: #162660;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px 14px;
+            border: 1px solid #E1E6F0;
+            border-radius: 8px;
+            font-size: 14px;
+
+            &:focus {
+                border-color: #70B7FF;
+                box-shadow: 0 0 0 3px rgba(112, 183, 255, 0.15);
+            }
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+    }
+
+    // Form Actions
+    .evaluasi-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        border-top: 1px solid #EDF0F5;
+        margin-top: 30px;
+        padding-top: 22px;
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel {
+            color: #64748B;
+            background-color: #FFFFFF;
+            border: 1px solid #DCE3F0;
+
+            &:hover {
+                color: #162660;
+                background-color: #F3F6FC;
+            }
+        }
+
+        .btn-save {
+            color: #FFFFFF;
+            background-color: #162660;
+            border: 1px solid #162660;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+    }
+
+    
+    // Detail Evaluasi
+    .evaluasi-detail-card {
+        background-color: #FFFFFF;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+        margin-bottom: 25px;
+
+        .evaluasi-detail-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+
+            h5 {
+                color: #162660;
+                font-size: 20px;
+                font-weight: 700;
+                margin: 0;
+            }
+        }
+
+        .evaluasi-detail-description {
+            margin-bottom: 24px;
+
+            label {
+                color: #162660;
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            p {
+                color: #7A8499;
+                font-size: 14px;
+                line-height: 1.7;
+                margin: 0;
+            }
+        }
+
+        .evaluasi-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 16px 0;
+            border-top: 1px solid #EDF0F5;
+            border-bottom: 1px solid #EDF0F5;
+
+            div {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                i {
+                    color: #2878C8;
+                    font-size: 16px;
+                }
+
+                span {
+                    color: #7A8499;
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+
+    // Daftar Soal
+    .evaluasi-question-section {
+        background-color: #FFFFFF;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+
+        .evaluasi-question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+
+            h5 {
+                color: #162660;
+                font-size: 17px;
+                font-weight: 700;
+                margin-bottom: 6px;
+            }
+
+            p {
+                color: #8A93A5;
+                font-size: 13px;
+                margin: 0;
+            }
+
+            > span {
+                color: #2878C8;
+                background-color: #EDF5FF;
+                padding: 6px 12px;
+                border-radius: 7px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+        }
+
+        .evaluasi-question-card {
+            padding: 20px;
+            border: 1px solid #E9EDF5;
+            border-radius: 10px;
+            margin-bottom: 16px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            .evaluasi-question-title {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 14px;
+
+                > span {
+                    color: #162660;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+            }
+
+            .evaluasi-question-actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                form {
+                    margin: 0;
+                }
+
+                .btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 6px 10px;
+                    border-radius: 7px;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+
+
+                .btn-edit {
+                    background-color: #FFF8E8;
+                    color: #B7791F;
+                    border: 1px solid #F6E5B5;
+
+                    &:hover {
+                        color: #FFFFFF;
+                        background-color: #D69E2E;
+                    }
+                }
+
+                .btn-delete {
+                    color: #D14343;
+                    background-color: #FFF0F0;
+                    border: 1px solid #F8D0D0;
+
+                    &:hover {
+                        color: #FFFFFF;
+                        background-color: #D14343;
+                    }
+                }
+            }
+
+            .evaluasi-question-text {
+                color: #162660;
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 1.7;
+                margin-bottom: 18px;
+            }
+
+            .evaluasi-options {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+
+                .evaluasi-option {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 10px;
+                    padding: 12px;
+                    background-color: #F8FAFE;
+                    border: 1px solid #EDF0F5;
+                    border-radius: 8px;
+
+                    .option-label {
+                        flex-shrink: 0;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        width: 25px;
+                        height: 25px;
+                        color: #526581;
+                        background-color: #E9EDF5;
+                        border-radius: 6px;
+                        font-size: 12px;
+                        font-weight: 700;
+                    }
+
+                    .option-text {
+                        flex: 1;
+                        color: #526581;
+                        font-size: 13px;
+                        line-height: 2;
+                    }
+
+                    &.option-correct {
+                        background-color: #F0FAF4;
+                        border-color: #C5E8D3;
+
+                        .option-label {
+                            color: #237A50;
+                            background-color: #DDF3E6;
+                        }
+
+                        .option-text {
+                            color: #237A50;
+                        }
+                    }
+
+                    .correct-label {
+                        flex-shrink: 0;
+                        color: #237A50;
+                        font-size: 12px;
+                        font-weight: 600;
+                        margin-top: 5px;
+                    }
+                }
+            }
+        }
+
+        .evaluasi-question-empty {
+            text-align: center;
+            padding: 45px 20px;
+
+            i {
+                color: #B8C4D9;
+                font-size: 45px;
+            }
+
+            h5 {
+                color: #162660;
+                font-size: 17px;
+                font-weight: 700;
+                margin-top: 15px;
+            }
+
+            p {
+                color: #8A93A5;
+                font-size: 14px;
+                margin-bottom: 18px;
+            }
+
+            .btn {
+                background-color: #162660;
+                border-color: #162660;
+                border-radius: 8px;
+                padding: 9px 15px;
+                font-size: 13px;
+                font-weight: 600;
+            }
+        }
+    }
+
+}
+
+// Responsive
+@media (max-width: 992px) {
+    .guru-evaluasi-section {
+        .evaluasi-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .guru-evaluasi-section {
+        padding: 20px 15px;
+
+        .evaluasi-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .evaluasi-list {
+            grid-template-columns: 1fr;
+        }
+
+        .evaluasi-form-card {
+            padding: 18px;
+        }
+
+        .evaluasi-form-actions {
+            flex-wrap: wrap;
+
+            .btn {
+                flex: 1;
+            }
+        }
+    }
+}

@@ -16,13 +16,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Course extends Model
 {
+    // Relasi ke user
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    // Relasi ke level
     public function levels(): HasMany
     {
         return $this->hasMany(Level::class)->orderBy('order');
+    }
+
+    // Relasi ke evaluasi
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(Evaluation::class);
     }
 }

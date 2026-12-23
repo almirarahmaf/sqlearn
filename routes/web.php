@@ -14,6 +14,7 @@ use App\Http\Controllers\BadgeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LevelController;
 use App\Http\Controllers\MissionController;
+use App\Http\Controllers\EvaluationController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -207,6 +208,58 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     // Proses edit misi
     Route::put('/course/{course}/level/{level}/mission/{mission}', [MissionController::class, 'update'])
         ->name('update.mission');
+
+    // Menampilkan evaluasi
+    Route::get('/evaluasi', [EvaluationController::class, 'index'])
+        ->name('evaluasi');
+
+    // Menampilkan Form Tambah Evaluasi
+    Route::get('/evaluasi/tambah', [EvaluationController::class, 'create'])
+        ->name('tambah.evaluasi');
+
+    // Menyimpan Evaluasi
+    Route::post('/evaluasi/simpan', [EvaluationController::class, 'store'])
+        ->name('simpan.evaluasi');
+    
+    // Menampilkan detail evaluasi
+    Route::get('/evaluasi/{evaluation}', [EvaluationController::class, 'show'])
+        ->name('detail.evaluasi');
+
+    // Menampilkan form edit evaluasi
+    Route::get('/evaluasi/{evaluation}/edit', [EvaluationController::class, 'edit'])
+        ->name('edit.evaluasi');
+
+    // Memperbarui evaluasi
+    Route::put('/evaluasi/{evaluation}/update', [EvaluationController::class, 'update'])
+        ->name('update.evaluasi');
+    
+    // Menghapus evaluasi
+    Route::delete('/evaluasi/{evaluation}/hapus', [EvaluationController::class, 'destroy'])
+        ->name('hapus.evaluasi');
+
+    // Publikasi / Batalkan Publikasi Evaluasi
+    Route::patch('/evaluasi/{evaluation}/publikasi', [EvaluationController::class, 'togglePublish'])
+        ->name('toggle.publish.evaluasi');
+
+    // Menampilkan halaman tambah soal evaluasi
+    Route::get('/evaluasi/{evaluation}/soal/tambah', [EvaluationController::class, 'createQuestion'])
+        ->name('tambah.soal.evaluasi');
+
+    // Menyimpan soal evaluasi
+    Route::post('/evaluasi/{evaluation}/soal/simpan', [EvaluationController::class, 'storeQuestion'])
+        ->name('simpan.soal.evaluasi');
+
+    // Menampilkan form edit soal evaluasi
+    Route::get('/evaluasi/{evaluation}/soal/{question}/edit', [EvaluationController::class, 'editQuestion'])
+        ->name('edit.soal.evaluasi');
+
+    // Memperbarui soal evaluasi
+    Route::put('/evaluasi/{evaluation}/soal/{question}/update', [EvaluationController::class, 'updateQuestion'])
+        ->name('update.soal.evaluasi');
+
+    // Menghapus soal evaluasi
+    Route::delete('/evaluasi/{evaluation}/soal/{question}/hapus', [EvaluationController::class, 'destroyQuestion'])
+        ->name('hapus.soal.evaluasi');
 });
 
 // Siswa

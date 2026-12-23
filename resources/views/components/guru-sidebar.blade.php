@@ -39,9 +39,11 @@
                 <span>Course</span>
             </a>
 
-            <a href="#" class="sidebar-link">
-                <i class="bi bi-journal-text"></i>
-                <span>Tugas dan Evaluasi</span>
+            <a href="{{ route('evaluasi') }}" 
+                class="sidebar-link {{ request()->routeIs('evaluasi', 'tambah.evaluasi', 'detail.evaluasi', 'edit.evaluasi', 'edit.soal.evaluasi', 'tambah.soal.evaluasi') ? 'active' : '' }}">
+
+                <i class="bi bi-clipboard"></i>
+                <span>Evaluasi</span>
             </a>
 
             <a href="{{ route('avatar') }}"
