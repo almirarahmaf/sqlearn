@@ -180,4 +180,45 @@ class CourseController extends Controller
             ->route('course')
             ->with('success', 'Course berhasil dihapus.');
     }
+
+    // ====================
+    // SISWA
+    // ====================
+
+    // Menampilkan daftar course untuk siswa
+    public function indexSiswa(Request $request)
+    {
+        $search = $request->input('search');
+
+        $courses = Course::where('status', 'published')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('title', 'like', '%' . $search . '%')
+                        ->orWhere('description', 'like', '%' . $search . '%');
+                });
+            })
+            ->withCount('levels')
+            ->oldest()
+            ->paginate(6)
+            ->withQueryString();
+
+        return view('siswa-course', compact('courses', 'search'));
+    }
+
+    // Menampilkan detail course untuk siswa
+    public function showSiswa(Course $course)
+    {
+        // Siswa hanya boleh mengakses course yang sudah dipublikasikan
+        abort_if($course->status !== 'published', 404);
+
+        $course->loadCount('levels');
+
+        $levels = $course->levels()
+            ->with('badge')
+            ->withCount('missions')
+            ->orderBy('order')
+            ->get();
+
+        return view('siswa-course-detail', compact('course', 'levels'));
+    }
 }

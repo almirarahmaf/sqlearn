@@ -1,14 +1,11 @@
-.navbar {
+// LANDING PAGE & SISWA NAVBAR
+.landing-navbar,
+.siswa-navbar,
+.auth-navbar {
     padding: 10px 0;
-    background-color: #162660;
     position: sticky;
     top: 0;
     z-index: 1030;
-
-    // .container-fluid {
-    //     padding-left: 12px;
-    //     padding-right: 12px;
-    // }
 
     .navbar-brand {
         font-size: 26px;
@@ -34,7 +31,7 @@
 
         &:hover,
         &.active {
-            background-color: #ffffff;
+            background-color: #FFFFFF;
             color: #162A60;
         }
     }
@@ -47,6 +44,36 @@
             filter: brightness(0) invert(1);
         }
     }
+}
+
+// LANDING NAVBAR
+.landing-navbar {
+    background-color: #162660;
+}
+
+// SISWA NAVBAR
+.siswa-navbar {
+    background-color: #162660;
+
+    .nav-link {
+        transition: all 0.25s ease;
+
+        &:hover {
+            background-color: rgba(112, 183, 255, 0.18);
+            color: #70B7FF;
+        }
+
+        &.active {
+            background-color: #FFFFFF;
+            color: #162660;
+            font-weight: 600;
+        }
+    }
+}
+
+// AUTH NAVBAR
+.auth-navbar {
+    background-color: #162660;
 }
 
 

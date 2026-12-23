@@ -1,5 +1,5 @@
 
-<nav class="navbar navbar-expand-lg navbar-dark">
+<nav class="navbar navbar-expand-lg navbar-dark auth-navbar">
     <div class="container-fluid px-4 px-lg-5">
 
         {{-- Logo --}}

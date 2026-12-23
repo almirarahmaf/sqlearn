@@ -1,55 +1,63 @@
 import './bootstrap';
 import * as bootstrap from 'bootstrap';
 
-// Mengambil semua elemen navbar
-const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-const navbarBrand = document.querySelector('.navbar-brand');
 
-// Mengambil semua section
-const sections = document.querySelectorAll('section[id]');
+// Mengambil navbar khusus landing page
+const landingNavbar = document.querySelector('.landing-navbar');
 
-// Fungsi mengubah menu aktif
-function setActiveLink(id) {
+// JavaScript hanya berjalan di landing page
+if (landingNavbar) {
+
+    // Mengambil elemen navbar
+    const navLinks = landingNavbar.querySelectorAll('.nav-link');
+    const navbarBrand = landingNavbar.querySelector('.navbar-brand');
+
+    // Mengambil semua section
+    const sections = document.querySelectorAll('section[id]');
+
+    // Fungsi mengubah menu aktif
+    function setActiveLink(id) {
+        navLinks.forEach(link => {
+            link.classList.toggle(
+                'active',
+                link.getAttribute('href') === `#${id}`
+            );
+        });
+    }
+
+    // Klik logo SQLearn
+    if (navbarBrand) {
+        navbarBrand.addEventListener('click', function () {
+            setActiveLink('beranda');
+        });
+    }
+
+    // Klik menu navbar
     navLinks.forEach(link => {
-        link.classList.toggle(
-            'active',
-            link.getAttribute('href') === `#${id}`
-        );
+        link.addEventListener('click', function () {
+            const targetId = this.getAttribute('href').substring(1);
+            setActiveLink(targetId);
+        });
+    });
+
+    // Mendeteksi section yang sedang terlihat
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                setActiveLink(entry.target.id);
+            }
+        });
+    }, {
+        root: null,
+        threshold: 0,
+        rootMargin: '-20% 0px -60% 0px'
+    });
+
+    // Mengamati setiap section
+    sections.forEach(section => {
+        observer.observe(section);
     });
 }
-
-// Klik logo SQLearn
-if (navbarBrand) {
-    navbarBrand.addEventListener('click', function () {
-        setActiveLink('beranda');
-    });
-}
-
-// Klik menu navbar
-navLinks.forEach(link => {
-    link.addEventListener('click', function () {
-        const targetId = this.getAttribute('href').substring(1);
-        setActiveLink(targetId);
-    });
-});
-
-// Mendeteksi section yang sedang terlihat
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            setActiveLink(entry.target.id);
-        }
-    });
-}, {
-    root: null,
-    threshold: 0,
-    rootMargin: '-20% 0px -60% 0px'
-});
-
-// Mengamati setiap section
-sections.forEach(section => {
-    observer.observe(section);
-});
 
 // Fungsi toggle password
 function setupPasswordToggle(inputId, buttonId, iconId) {
@@ -815,4 +823,62 @@ document.addEventListener('submit', (event) => {
 // Jalankan validasi saat halaman pertama kali dimuat
 document.addEventListener('DOMContentLoaded', () => {
     validateChallengeOptions();
+});
+
+// Learning Map - Garis Penghubung Level
+document.querySelectorAll('.learning-map').forEach(map => {
+    const svg = map.querySelector('.learning-map-line');
+    const path = svg?.querySelector('path');
+
+    if (!svg || !path) return;
+
+    function drawLearningPath() {
+        const nodes = map.querySelectorAll('.learning-map-node');
+
+        if (nodes.length < 2) {
+            path.setAttribute('d', '');
+            return;
+        }
+
+        const mapRect = map.getBoundingClientRect();
+
+        svg.setAttribute('viewBox', `0 0 ${map.clientWidth} ${map.clientHeight}`);
+
+        const points = Array.from(nodes).map(node => {
+            const rect = node.getBoundingClientRect();
+
+            return {
+                x: rect.left + rect.width / 2 - mapRect.left,
+                y: rect.top + rect.height / 2 - mapRect.top
+            };
+        });
+
+        let pathData = `M ${points[0].x} ${points[0].y}`;
+
+        for (let i = 0; i < points.length - 1; i++) {
+            const current = points[i];
+            const next = points[i + 1];
+
+            const middleY = (current.y + next.y) / 2;
+
+            pathData += `
+                C ${current.x} ${middleY},
+                ${next.x} ${middleY},
+                ${next.x} ${next.y}
+            `;
+        }
+
+        path.setAttribute('d', pathData);
+    }
+
+    drawLearningPath();
+
+    // Menggambar ulang ketika ukuran elemen berubah
+    const resizeObserver = new ResizeObserver(drawLearningPath);
+    resizeObserver.observe(map);
+
+    map.querySelectorAll('.learning-map-node, .learning-map-info')
+        .forEach(element => resizeObserver.observe(element));
+
+    window.addEventListener('resize', drawLearningPath);
 });

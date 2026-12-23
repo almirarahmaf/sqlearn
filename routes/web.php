@@ -269,6 +269,14 @@ Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function (
         return view('dashboard-siswa');
     })->name('dashboard.siswa');
 
+    // Menampilkan daftar course siswa
+    Route::get('/siswa/course', [CourseController::class, 'indexSiswa'])
+        ->name('siswa.course');
+
+    // Detail course siswa (lihat course)
+    Route::get('/siswa/course/{course}', [CourseController::class, 'showSiswa'])
+        ->name('siswa.detail.course');
+
 });
 
 // Guru dan Siswa

@@ -160,7 +160,7 @@
                     </a>
 
                     <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-plus-lg me-1"></i>
+                        {{-- <i class="bi bi-plus-lg me-1"></i> --}}
                         Simpan Level
                     </button>
                 </div>

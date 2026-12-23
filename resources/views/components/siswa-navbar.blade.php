@@ -1,5 +1,5 @@
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container-fluid px-4 px-lg-5">
+<nav class="navbar navbar-expand-lg navbar-dark siswa-navbar">
+    <div class="container">
 
         {{-- Logo --}}
         <a class="navbar-brand fw-bold" href="{{ route('home') }}">
@@ -24,25 +24,26 @@
             <ul class="navbar-nav ms-auto align-items-lg-center">
 
                 <li class="nav-item">
-                    <a class="nav-link active" href="#dashboard">
+                    <a class="nav-link" href="">
                         Dasboard
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#kelas">
-                        Kelas
+                    <a class="nav-link {{ request()->routeIs('siswa.course', 'siswa.detail.course') ? 'active' : '' }}" 
+                        href="{{ route('siswa.course') }}">
+                        Course
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#hasil belajar">
+                    <a class="nav-link" href="">
                         Hasil Belajar
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#evaluasi">
+                    <a class="nav-link" href="">
                         Evaluasi
                     </a>
                 </li>
