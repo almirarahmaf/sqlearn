@@ -15,6 +15,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LevelController;
 use App\Http\Controllers\MissionController;
 use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\DatabaseTemplateController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -78,7 +79,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     ->name('data.siswa');
 
     // Menampilkan detail data siswa
-    Route::get('/data-siswa/{student}', [StudentController::class, 'show'])
+    Route::get('/data-siswa/{student}/detail', [StudentController::class, 'show'])
     ->name('detail.data.siswa');
 
     // Menampilkan edit Data Siswa
@@ -90,7 +91,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('update.data.siswa');
 
     // Hapus Data Siswa
-    Route::delete('/data-siswa/{student}', [StudentController::class, 'destroy'])
+    Route::delete('/data-siswa/{student}/hapus', [StudentController::class, 'destroy'])
         ->name('hapus.data.siswa');
 
     // Menampilkan data avatar
@@ -114,7 +115,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('update.avatar');
 
     // Hapus avatar
-    Route::delete('/avatar/{avatar}', [AvatarController::class, 'destroy'])
+    Route::delete('/avatar/{avatar}/hapus', [AvatarController::class, 'destroy'])
         ->name('hapus.avatar');
 
     // Mengubah status avatar
@@ -142,7 +143,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('update.badge');
 
     // Hapus badge
-    Route::delete('/badge/{badge}', [BadgeController::class, 'destroy'])
+    Route::delete('/badge/{badge}/hapus', [BadgeController::class, 'destroy'])
         ->name('hapus.badge');
 
     // Menampilkan data course
@@ -158,7 +159,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('course.proses');
 
     // Menampilkan detail course
-    Route::get('/course/{course}', [CourseController::class, 'show'])
+    Route::get('/course/{course}/detail', [CourseController::class, 'show'])
         ->name('detail.course');
 
     // Menampilkan edit course
@@ -170,7 +171,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('update.course');
 
     // Hapus course
-    Route::delete('/course/{course}', [CourseController::class, 'destroy'])
+    Route::delete('/course/{course}/hapus', [CourseController::class, 'destroy'])
         ->name('hapus.course');
     
     // Menampilkan tambah level
@@ -182,7 +183,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('level.proses');
 
     // Menampilkan detail level
-    Route::get('/course/{course}/level/{level}', [LevelController::class, 'show'])
+    Route::get('/course/{course}/level/{level}/detail', [LevelController::class, 'show'])
         ->name('detail.level');
 
     // Menampilkan edit level
@@ -194,11 +195,11 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('update.level');
 
     // Hapus level
-    Route::delete('/course/{course}/level/{level}', [LevelController::class, 'destroy'])
+    Route::delete('/course/{course}/level/{level}/hapus', [LevelController::class, 'destroy'])
         ->name('hapus.level');
 
     // Menampilkan detail misi
-    Route::get('/course/{course}/level/{level}/mission/{mission}', [MissionController::class, 'show'])
+    Route::get('/course/{course}/level/{level}/mission/{mission}/detail', [MissionController::class, 'show'])
         ->name('detail.mission');
 
     // Menampilkan edit misi
@@ -222,7 +223,7 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
         ->name('simpan.evaluasi');
     
     // Menampilkan detail evaluasi
-    Route::get('/evaluasi/{evaluation}', [EvaluationController::class, 'show'])
+    Route::get('/evaluasi/{evaluation}/detail', [EvaluationController::class, 'show'])
         ->name('detail.evaluasi');
 
     // Menampilkan form edit evaluasi
@@ -260,6 +261,50 @@ Route::middleware(['auth', 'profile.completed', 'role:guru'])->group(function ()
     // Menghapus soal evaluasi
     Route::delete('/evaluasi/{evaluation}/soal/{question}/hapus', [EvaluationController::class, 'destroyQuestion'])
         ->name('hapus.soal.evaluasi');
+    
+    // Menampilkan Database
+    Route::get('/database', [DatabaseTemplateController::class, 'index'])
+        ->name('database');
+
+    // Menampilkan tambah buku
+    Route::get('/database/buku/tambah', [DatabaseTemplateController::class, 'createBuku'])
+    ->name('tambah.database.buku');
+
+    // Menyimpan data buku
+    Route::post('/database/buku', [DatabaseTemplateController::class, 'storeBuku'])
+    ->name('simpan.database.buku');
+
+    // Menampilkan edit buku
+    Route::get('/database/buku/{id}/edit', [DatabaseTemplateController::class, 'editBuku'])
+        ->name('edit.database.buku');
+
+    // Memperbarui data buku
+    Route::put('/database/buku/{id}', [DatabaseTemplateController::class, 'updateBuku'])
+        ->name('update.database.buku');
+
+    // Menghapus data buku
+    Route::delete('/database/buku/{id}/hapus', [DatabaseTemplateController::class, 'destroyBuku'])
+        ->name('hapus.database.buku');
+    
+    // Menampilkan tambah pengunjung
+    Route::get('/database/pengunjung/tambah', [DatabaseTemplateController::class, 'createPengunjung'])
+        ->name('tambah.database.pengunjung');
+
+    // Menyimpan data pengunjung
+    Route::post('/database/pengunjung', [DatabaseTemplateController::class, 'storePengunjung'])
+        ->name('simpan.database.pengunjung');
+
+    // Menampilkan edit pengunjung
+    Route::get('/database/pengunjung/{id}/edit', [DatabaseTemplateController::class, 'editPengunjung'])
+        ->name('edit.database.pengunjung');
+
+    // Memperbarui data pengunjung
+    Route::put('/database/pengunjung/{id}', [DatabaseTemplateController::class, 'updatePengunjung'])
+        ->name('update.database.pengunjung');
+
+    // Menghapus data pengunjung
+    Route::delete('/database/pengunjung/{id}/hapus', [DatabaseTemplateController::class, 'destroyPengunjung'])
+        ->name('hapus.database.pengunjung');
 });
 
 // Siswa

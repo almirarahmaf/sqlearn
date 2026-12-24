@@ -1,0 +1,360 @@
+.guru-database-section {
+    min-height: calc(100vh - 80px);
+    background-color: #F3F6FC;
+
+    .guru-database-header {
+        margin-bottom: 25px;
+
+        h4 {
+            color: #162660;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+    }
+
+    // Informasi Database
+    .database-content-header {
+        position: relative;
+        padding: 18px 22px;
+        margin-bottom: 20px;
+        background-color: #FFFFFF;
+        border-left: 3px solid #162660;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+
+        .database-label {
+            h4 {
+                color: #162660;
+                font-size: 16px;
+                font-weight: 700;
+                margin-bottom: 6px;
+
+                span {
+                    color: #7A8499;
+                    font-size: 16px;
+                    font-weight: 500;
+                    margin-right: 5px;
+                }
+            }
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+    }
+
+    // Statistik Database
+    .database-summary-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.05);
+
+        .database-summary-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #EAF0FF;
+            color: #162660;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+
+        .database-summary-info {
+            h3 {
+                color: #162660;
+                font-size: 22px;
+                font-weight: 700;
+                margin: 0 0 3px;
+            }
+
+            span {
+                color: #7A8499;
+                font-size: 13px;
+            }
+        }
+    }
+
+    // Content data
+    .database-content-card {
+        background-color: #FFFFFF;
+        padding: 22px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.05);
+
+        .database-table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+
+            h5 {
+                color: #162660;
+                font-size: 17px;
+                font-weight: 700;
+                margin: 0;
+            }
+
+            .btn {
+                font-size: 14px;
+                font-weight: 500;
+                padding: 9px 16px;
+                border-radius: 8px;
+                background-color: #162660;
+                border-color: #162660;
+
+                &:hover {
+                    background-color: #2878C8;
+                    border-color: #2878C8;
+                }
+            }
+        }
+
+        // Action Buttons
+        .database-actions {
+            .btn {
+                padding: 6px 12px;
+                border-radius: 7px;
+                font-size: 13px;
+                font-weight: 600;
+                transition: all 0.2s ease;
+            }
+
+            .btn-edit {
+                color: #B7791F;
+                background-color: #FFF8E8;
+                border: 1px solid #F6E5B5;
+
+                &:hover {
+                    color: #FFFFFF;
+                    background-color: #D69E2E;
+                }
+            }
+
+            .btn-delete {
+                color: #D14343;
+                background-color: #FFF0F0;
+                border: 1px solid #F8D0D0;
+
+                &:hover {
+                    color: #FFFFFF;
+                    background-color: #D14343;
+                }
+            }
+        }
+    }
+
+    // Database Table
+    .database-table {
+        margin-bottom: 0;
+        color: #263858;
+        font-size: 14px;
+        white-space: nowrap;
+
+        thead {
+            th {
+                padding: 16px 14px;
+                color: #162660;
+                background-color: #F1F5FF;
+                font-weight: 700;
+                border-bottom: 1px solid #DCE6FB;
+            }
+        }
+
+        tbody {
+            td {
+                padding: 16px 14px;
+                border-bottom: 1px solid #EDF0F6;
+                vertical-align: middle;
+            }
+
+            tr {
+                transition: background-color 0.2s ease;
+
+                &:hover {
+                    background-color: #F8FAFF;
+                }
+
+                &:last-child td {
+                    border-bottom: none;
+                }
+            }
+
+            td[colspan] {
+                color: #8A94A6;
+                padding: 35px 15px;
+            }
+        }
+    }
+}
+
+.guru-database-buku-create-section,
+.guru-database-buku-edit-section,
+.guru-database-pengunjung-create-section,
+.guru-database-pengunjung-edit-section {
+    padding: 30px;
+    background-color: #F3F6FC;
+    min-height: calc(100vh - 70px);
+
+    .database-form-header {
+        margin-bottom: 28px;
+
+        h4 {
+            color: #162660;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: #7A8499;
+            font-size: 14px;
+            margin: 0;
+        }
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #2878C8;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px 12px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        background-color: #FFFFFF;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background-color: #E8EFFB;
+        }
+    }
+
+    .database-form-card {
+        background-color: #FFFFFF;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.04);
+
+        .form-label {
+            color: #162660;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            padding: 11px 14px;
+            border: 1px solid #E1E6F0;
+            border-radius: 8px;
+            font-size: 14px;
+
+            &:focus {
+                border-color: #70B7FF;
+                box-shadow: 0 0 0 3px rgba(112, 183, 255, 0.15);
+            }
+        }
+    }
+
+    .database-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        border-top: 1px solid #EDF0F5;
+        margin-top: 30px;
+        padding-top: 22px;
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel {
+            color: #64748B;
+            background-color: #FFFFFF;
+            border: 1px solid #DCE3F0;
+
+            &:hover {
+                color: #162660;
+                background-color: #F3F6FC;
+            }
+        }
+
+        .btn-save {
+            color: #FFFFFF;
+            background-color: #162660;
+            border: 1px solid #162660;
+
+            &:hover {
+                background-color: #2878C8;
+                border-color: #2878C8;
+            }
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .guru-database-buku-create-section {
+        padding: 20px 15px;
+
+        .database-form-card {
+            padding: 18px;
+        }
+
+        .database-form-actions {
+            flex-wrap: wrap;
+
+            .btn {
+                flex: 1;
+            }
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 767.98px) {
+    .database-content-card {
+        padding: 12px;
+
+        .database-table-header {
+            flex-wrap: wrap;
+
+            .btn {
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+        }
+    }
+
+    .database-table {
+        font-size: 13px;
+
+        th,
+        td {
+            padding: 12px 10px;
+        }
+    }
+}

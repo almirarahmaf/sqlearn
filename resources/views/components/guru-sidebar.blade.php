@@ -46,6 +46,12 @@
                 <span>Evaluasi</span>
             </a>
 
+            <a href="{{ route('database') }}"
+                class="sidebar-link {{ request()->routeIs('database', 'tambah.database.buku', 'edit.database.buku', 'tambah.database.pengunjung', 'edit.database.pengunjung') ? 'active' : '' }}">
+                <i class="bi bi-database"></i>
+                <span>Database</span>
+            </a>
+
             <a href="{{ route('avatar') }}"
                 class="sidebar-link {{ request()->routeIs('avatar', 'tambah.avatar', 'edit.avatar') ? 'active' : '' }}">
 
