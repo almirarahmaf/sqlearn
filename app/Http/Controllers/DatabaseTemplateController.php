@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\DatabaseTemplate;
-use App\Models\TemplateTable;
 use App\Models\TemplateRow;
 
 use Illuminate\Http\Request;
@@ -233,4 +232,5 @@ class DatabaseTemplateController extends Controller
             ->route('database')
             ->with('success', 'Data pengunjung berhasil dihapus.');
     }
+
 }

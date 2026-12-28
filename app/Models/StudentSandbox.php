@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'user_id',
@@ -23,5 +24,15 @@ class StudentSandbox extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function buku(): HasMany
+    {
+        return $this->hasMany(SandboxBuku::class);
+    }
+
+    public function pengunjung(): HasMany
+    {
+        return $this->hasMany(SandboxPengunjung::class);
     }
 }

@@ -48,6 +48,12 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route ('siswa.editor') }}">
+                        Editor
+                    </a>
+                </li>
+
                 {{-- Profile Dropdown --}}
                 <div class="dropdown profile-dropdown ms-lg-4">
 

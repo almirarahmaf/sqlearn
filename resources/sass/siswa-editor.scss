@@ -1,0 +1,333 @@
+.siswa-editor-section{
+
+    // Database Information
+    .editor-database-info {
+        margin-top: 24px;
+        margin-bottom: 28px;
+    }
+
+    // Database Heading
+    .editor-database-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+
+        h5 {
+            margin: 0;
+            color: #162660;
+            font-size: 18px;
+            font-weight: 700;
+        }
+    }
+
+    // Database Tables
+    .editor-database-tables {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    // Table Card
+    .editor-table-card {
+        min-width: 0;
+        overflow: hidden;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(22, 38, 96, 0.05);
+
+        .editor-table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 18px;
+            background: #162660;
+            border-bottom: 1px solid #162660;
+
+            h6 {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin: 0;
+                color: #FFFFFF;
+                font-size: 14px;
+                font-weight: 700;
+
+                i {
+                    color: #FFFFFF;
+                    font-size: 16px;
+                }
+            }
+        }
+
+
+        .table {
+            margin-bottom: 0;
+            white-space: nowrap;
+
+            thead {
+                th {
+                    padding: 12px 14px;
+                    color: #475569;
+                    background: #F3F6FC;
+                    border-bottom: 1px solid #E2E8F0;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+            }
+
+            tbody {
+                td {
+                    padding: 12px 14px;
+                    color: #475569;
+                    font-size: 13px;
+                    vertical-align: middle;
+                    border-bottom: 1px solid #F1F5F9;
+                }
+
+                tr:last-child td {
+                    border-bottom: none;
+                }
+
+                tr:hover {
+                    background: #F8FAFF;
+                }
+
+                .text-center {
+                    padding: 24px 14px;
+                    color: #94A3B8;
+                }
+            }
+        }
+    }
+
+}
+
+// SQL Editor Workspace
+.sql-editor-card {
+    margin-top: 28px;
+    margin-bottom: 28px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1E293B;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 12px rgba(22, 38, 96, 0.08);
+
+    .sql-editor-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        background: #263449;
+        border-bottom: 1px solid #334155;
+    }
+
+    .sql-editor-title {
+        color: #E2E8F0;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .sql-editor-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        form {
+            margin: 0;
+        }
+    }
+
+    .btn-reset-editor,
+    .btn-run-editor {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 6px 11px;
+        border: none;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .btn-reset-editor {
+        color: #CBD5E1;
+        background: #334155;
+
+        &:hover {
+            background: #475569;
+            color: #fff;
+        }
+    }
+
+    .btn-run-editor {
+        color: #12351F;
+        background: #86EFAC;
+
+        &:hover {
+            background: #4ADE80;
+        }
+    }
+
+    .sql-editor-body {
+        padding: 18px;
+        min-height: 180px;
+    }
+
+    .sql-editor-input {
+        width: 100%;
+        min-height: 145px;
+        resize: vertical;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #C792EA;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        line-height: 1.7;
+
+        &::placeholder {
+            color: #806A91;
+        }
+    }
+}
+
+// Query Message
+.sql-query-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+
+    &.error {
+        color: #B91C1C;
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+    }
+
+    &.success {
+        background-color: #E8F8EF;
+        color: #198754;
+        border: 1px solid #B7E4C7;
+    }
+}
+
+// Query Result
+.sql-query-result {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(22, 38, 96, 0.05);
+
+    .sql-result-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid #E2E8F0;
+
+        h6 {
+            margin-bottom: 4px;
+            color: #162660;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        span {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .sql-result-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #15803D;
+            font-weight: 600;
+        }
+    }
+
+    .table {
+        margin-bottom: 0;
+        white-space: nowrap;
+
+        th {
+            padding: 12px 16px;
+            color: #475569;
+            background: #F3F6FC;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 12px 16px;
+            color: #475569;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+    }
+}
+
+// Responsive Database
+@media (max-width: 992px) {
+    .siswa-editor-section{
+        .editor-database-tables {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .siswa-editor-section{
+        .editor-database-heading {
+            h5 {
+                font-size: 16px;
+            }
+        }
+
+        .editor-table-card {
+            .editor-table-header {
+                padding: 13px 14px;
+            }
+
+            .table {
+                th,
+                td {
+                    padding: 10px 12px;
+                    font-size: 12px;
+                }
+            }
+        }
+
+        .sql-editor-card {
+            .sql-editor-toolbar {
+                padding: 12px;
+            }
+
+            .sql-editor-body {
+                padding: 14px;
+            }
+        }
+
+        .sql-query-result {
+            .sql-result-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    }
+}

@@ -16,6 +16,7 @@ use App\Http\Controllers\LevelController;
 use App\Http\Controllers\MissionController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\DatabaseTemplateController;
+use App\Http\Controllers\StudentDatabaseController;
 
 use App\Http\Middleware\UserAccess;
 use App\Http\Middleware\EnsureProfileCompleted;
@@ -321,7 +322,18 @@ Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function (
     // Detail course siswa (lihat course)
     Route::get('/siswa/course/{course}', [CourseController::class, 'showSiswa'])
         ->name('siswa.detail.course');
+  
+    // Menampilkan halaman sql editor
+    Route::get('/siswa/editor', [StudentDatabaseController::class, 'editor'])
+    ->name('siswa.editor');
 
+    // Reset database siswa
+    Route::post('/siswa/editor/reset', [StudentDatabaseController::class, 'reset'])
+        ->name('siswa.reset.editor');
+
+    // Menjalankan query SQL siswa
+    Route::post('/siswa/editor/query', [StudentDatabaseController::class, 'runQuery'])
+        ->name('siswa.run.editor');
 });
 
 // Guru dan Siswa
