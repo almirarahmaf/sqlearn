@@ -26,7 +26,9 @@ class ProfileController extends Controller
             return redirect()->route('dashboard.guru');
         }
 
-        $avatars = Avatar::where('is_active', true)->get();
+        $avatars = Avatar::where('is_active', true)
+            ->orderBy('id', 'asc')
+            ->get();
 
         return view('profile-complete', compact('avatars'));
     }

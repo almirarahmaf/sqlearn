@@ -189,7 +189,7 @@
                                         alt="{{ $avatar->name }}"
                                     >
 
-                                    <span>{{ $avatar->name }}</span>
+                                    {{-- <span>{{ $avatar->name }}</span> --}}
 
                                 </label>
                             @endforeach
