@@ -135,6 +135,10 @@
 }
 
 .guru-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    
     .container-fluid {
         padding-left: 0;
         padding-right: 0;

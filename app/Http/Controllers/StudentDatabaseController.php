@@ -92,21 +92,67 @@ class StudentDatabaseController extends Controller
         );
     }
 
+    // Menampilkan halaman SQL Editor (Tabel ikut berubah)
+    // public function editor()
+    // {
+    //     $sandbox = $this->getStudentSandbox();
+
+    //     $buku = $sandbox->buku()
+    //         ->orderBy('id_buku')
+    //         ->get();
+
+    //     $pengunjung = $sandbox->pengunjung()
+    //         ->orderBy('id_pengunjung')
+    //         ->get();
+
+    //     return view('siswa-editor', compact(
+    //         'sandbox',
+    //         'buku',
+    //         'pengunjung'
+    //     ));
+    // }
+
     // Menampilkan halaman SQL Editor
     public function editor()
     {
-        $sandbox = $this->getStudentSandbox();
+        // Mengambil Database Template
+        $template = DatabaseTemplate::with('tables.rows')
+            ->findOrFail(1);
 
-        $buku = $sandbox->buku()
-            ->orderBy('id_buku')
-            ->get();
+        // Mengambil tabel buku
+        $bukuTable = $template->tables
+            ->firstWhere('table_name', 'buku');
 
-        $pengunjung = $sandbox->pengunjung()
-            ->orderBy('id_pengunjung')
-            ->get();
+        $buku = $bukuTable
+            ? $bukuTable->rows->map(function ($row, $index) {
+                return (object) [
+                    ...$row->row_data,
+                    'id_buku' => $index + 1,
+                ];
+            })
+            : collect();
+
+        // Mengambil tabel pengunjung
+        $pengunjungTable = $template->tables
+            ->firstWhere('table_name', 'pengunjung');
+
+        $pengunjung = $pengunjungTable
+            ? $pengunjungTable->rows->map(function ($row, $index) {
+                $data = $row->row_data;
+
+                $data['id_pengunjung'] = $index + 1;
+
+                if (!empty($data['tanggal_kunjungan'])) {
+                    $data['tanggal_kunjungan'] = \Carbon\Carbon::parse(
+                        $data['tanggal_kunjungan']
+                    );
+                }
+
+                return (object) $data;
+            })
+            : collect();
 
         return view('siswa-editor', compact(
-            'sandbox',
             'buku',
             'pengunjung'
         ));
@@ -482,7 +528,7 @@ class StudentDatabaseController extends Controller
 
     // Memvalidasi dan menerapkan ekspresi WHERE
     private function applyWhereExpression(
-        EloquentBuilder $query,
+        \Illuminate\Database\Eloquent\Builder|\Illuminate\Database\Eloquent\Relations\HasMany $query,
         array $expression,
         array $allowedColumns,
         string $boolean = 'and'
@@ -624,7 +670,7 @@ class StudentDatabaseController extends Controller
     // Menangani query INSERT
     private function handleInsert(string $query)
     {
-        $pattern = "~\AINSERT\s+INTO\s+(buku|pengunjung)\s*\((.*?)\)\s*VALUES\s*\((.*?)\)\s*;\s*\z~is";
+        $pattern = "~\AINSERT\s+INTO\s+(buku|pengunjung)\s*\((.*?)\)\s*VALUES\s*(.+?)\s*;\s*\z~is";
 
         if (!preg_match($pattern, $query, $matches)) {
             return back()
@@ -682,135 +728,185 @@ class StudentDatabaseController extends Controller
                 ->with('query_error', 'Semua kolom wajib harus diisi.');
         }
 
-        // Ambil daftar nilai berdasarkan format SQL
-        preg_match_all("/'[^']*'|[^,]+/", $valuesInput, $matches);
+        // Ambil setiap kelompok nilai VALUES
+        preg_match_all('/\((.*?)\)/s', $valuesInput, $matches);
 
-        $rawValues = array_map('trim', $matches[0]);
+        $rowsInput = $matches[1];
 
-        // Ambil nilai tanpa tanda petik untuk disimpan
-        $values = [];
-
-        foreach ($rawValues as $value) {
-
-            // Hapus tanda petik pada nilai teks
-            if (preg_match("/^'(.*)'$/s", $value, $quoted)) {
-                $values[] = $quoted[1];
-            } else {
-                $values[] = $value;
-            }
-        }
-
-        // Validasi jumlah kolom dan nilai
-        if (count($columns) !== count($values)) {
+        // Pastikan setiap bagian VALUES menggunakan tanda kurung
+        if (empty($rowsInput) || preg_replace('/\([^)]*\)|[\s,]/', '', $valuesInput) !== '') {
             return back()
                 ->withInput()
-                ->with('query_error', 'Jumlah nilai VALUES harus sama dengan jumlah kolom.');
+                ->with('query_error', 'Format kelompok VALUES belum sesuai.');
         }
 
-        // Validasi tipe data setiap kolom
-        foreach ($columns as $index => $column) {
+        // Ambil nilai dari setiap kelompok
+        $allRawValues = [];
 
-            $rawValue = trim($rawValues[$index]);
+        foreach ($rowsInput as $rowInput) {
 
-            // Tentukan apakah nilai menggunakan tanda petik
-            $isQuoted = preg_match("/^'.*'$/s", $rawValue);
+            preg_match_all("/'[^']*'|[^,]+/", $rowInput, $valueMatches);
 
-            $value = trim($values[$index]);
+            $allRawValues[] = array_map('trim', $valueMatches[0]);
+        }
 
-            // Kolom teks wajib menggunakan tanda petik
-            if (in_array($column, [
-                'judul',
-                'penulis',
-                'kategori',
-                'nama',
-                'kelas',
-                'keperluan',
-            ], true) && !$isQuoted) {
-                return back()
-                    ->withInput()
-                    ->with('query_error', "Kolom {$column} harus menggunakan tanda petik tunggal.");
-            }
+        // Siapkan kumpulan data untuk setiap kelompok VALUES
+        $allValues = [];
 
-            // Kolom angka dan ID tidak boleh menggunakan tanda petik
-            if (in_array($column, [
-                'id_buku',
-                'id_pengunjung',
-                'jumlah',
-                'tahun_terbit',
-            ], true) && $isQuoted) {
-                return back()
-                    ->withInput()
-                    ->with('query_error', "Kolom {$column} tidak boleh menggunakan tanda petik.");
-            }
+        foreach ($allRawValues as $rowIndex => $rawValues) {
 
-            // Kolom tanggal wajib menggunakan tanda petik
-            if ($column === 'tanggal_kunjungan' && !$isQuoted) {
-                return back()
-                    ->withInput()
-                    ->with('query_error', 'Kolom tanggal_kunjungan harus menggunakan tanda petik tunggal.');
-            }
+            // Ambil nilai tanpa tanda petik untuk disimpan
+            $values = [];
 
-            // Kolom ID harus berupa angka bulat positif
-            if (in_array($column, ['id_buku', 'id_pengunjung'], true)) {
-                if (!preg_match('/^[1-9]\d*$/', $value)) {
-                    return back()
-                        ->withInput()
-                        ->with('query_error', "Kolom {$column} harus diisi dengan angka bulat positif.");
+            foreach ($rawValues as $value) {
+
+                // Hapus tanda petik pada nilai teks
+                if (preg_match("/^'(.*)'$/s", $value, $quoted)) {
+                    $values[] = $quoted[1];
+                } else {
+                    $values[] = $value;
                 }
             }
 
-            // Kolom angka pada tabel buku
-            if (in_array($column, ['jumlah', 'tahun_terbit'], true)) {
-
-                if (!preg_match('/^\d+$/', $value)) {
-                    return back()
-                        ->withInput()
-                        ->with('query_error', "Kolom {$column} harus diisi dengan angka bulat.");
-                }
-            }
-
-            // Kolom tanggal pada tabel pengunjung
-            if ($column === 'tanggal_kunjungan') {
-
-                $date = \DateTime::createFromFormat('!Y-m-d', $value);
-
-                if (!$date || $date->format('Y-m-d') !== $value) {
-                    return back()
-                        ->withInput()
-                        ->with('query_error', 'Format tanggal harus YYYY-MM-DD, contoh: 2026-12-28.');
-                }
-            }
-        }
-
-        // Validasi nilai tidak boleh kosong
-        foreach ($values as $index => $value) {
-            $values[$index] = trim($value);
-
-            if ($values[$index] === '') {
+            // Validasi jumlah kolom dan nilai
+            if (count($columns) !== count($values)) {
                 return back()
                     ->withInput()
-                    ->with('query_error', "Kolom {$columns[$index]} tidak boleh kosong.");
+                    ->with('query_error', 'Jumlah nilai VALUES pada data ke-' . ($rowIndex + 1) . ' harus sama dengan jumlah kolom.');
+            }
+
+            $allValues[] = [
+                'raw' => $rawValues,
+                'values' => $values,
+            ];
+        }
+
+        // Validasi setiap kelompok VALUES
+        foreach ($allValues as $rowIndex => $row) {
+
+            $rawValues = $row['raw'];
+            $values = $row['values'];
+
+            // Validasi tipe data setiap kolom
+            foreach ($columns as $index => $column) {
+
+                $rawValue = trim($rawValues[$index]);
+
+                // Tentukan apakah nilai menggunakan tanda petik
+                $isQuoted = preg_match("/^'.*'$/s", $rawValue);
+
+                $value = trim($values[$index]);
+
+                // Kolom teks wajib menggunakan tanda petik
+                if (in_array($column, [
+                    'judul',
+                    'penulis',
+                    'kategori',
+                    'nama',
+                    'kelas',
+                    'keperluan',
+                ], true) && !$isQuoted) {
+                    return back()
+                        ->withInput()
+                        ->with('query_error', "Kolom {$column} pada data ke-" . ($rowIndex + 1) . " harus menggunakan tanda petik satu.");
+                }
+
+                // Kolom angka dan ID tidak boleh menggunakan tanda petik
+                if (in_array($column, [
+                    'id_buku',
+                    'id_pengunjung',
+                    'jumlah',
+                    'tahun_terbit',
+                ], true) && $isQuoted) {
+                    return back()
+                        ->withInput()
+                        ->with('query_error', "Kolom {$column} pada data ke-" . ($rowIndex + 1) . " tidak boleh menggunakan tanda petik.");
+                }
+
+                // Kolom tanggal wajib menggunakan tanda petik
+                if ($column === 'tanggal_kunjungan' && !$isQuoted) {
+                    return back()
+                        ->withInput()
+                        ->with('query_error', "Kolom tanggal_kunjungan pada data ke-" . ($rowIndex + 1) . " harus menggunakan tanda petik satu.");
+                }
+
+                // Kolom ID harus berupa angka bulat positif
+                if (in_array($column, ['id_buku', 'id_pengunjung'], true)) {
+                    if (!preg_match('/^[1-9]\d*$/', $value)) {
+                        return back()
+                            ->withInput()
+                            ->with('query_error', "Kolom {$column} pada data ke-" . ($rowIndex + 1) . " harus diisi dengan angka bulat positif.");
+                    }
+                }
+
+                // Kolom angka pada tabel buku
+                if (in_array($column, ['jumlah', 'tahun_terbit'], true)) {
+
+                    if (!preg_match('/^\d+$/', $value)) {
+                        return back()
+                            ->withInput()
+                            ->with('query_error', "Kolom {$column} pada data ke-" . ($rowIndex + 1) . " harus diisi dengan angka bulat.");
+                    }
+                }
+
+                // Kolom tanggal pada tabel pengunjung
+                if ($column === 'tanggal_kunjungan') {
+
+                    $date = \DateTime::createFromFormat('!Y-m-d', $value);
+
+                    if (!$date || $date->format('Y-m-d') !== $value) {
+                        return back()
+                            ->withInput()
+                            ->with('query_error', 'Format tanggal pada data ke-' . ($rowIndex + 1) . ' harus YYYY-MM-DD, contoh: 2026-12-28.');
+                    }
+                }
+
+                // Validasi nilai tidak boleh kosong
+                if ($value === '') {
+                    return back()
+                        ->withInput()
+                        ->with('query_error', "Kolom {$column} pada data ke-" . ($rowIndex + 1) . " tidak boleh kosong.");
+                }
             }
         }
 
-        // Siapkan data berdasarkan nama kolom
-        $data = array_combine($columns, $values);
+        // Siapkan kumpulan data berdasarkan nama kolom
+        $allData = [];
+
+        foreach ($allValues as $row) {
+            $allData[] = array_combine($columns, $row['values']);
+        }
 
         // Ambil sandbox siswa yang sedang login
         try {
 
-            DB::transaction(function () use ($table, $data) {
+            DB::transaction(function () use ($table, $allData) {
 
-                // Ambil sandbox siswa yang sedang login
-                $sandbox = $this->getStudentSandbox();
+            // Ambil sandbox siswa yang sedang login
+            $sandbox = $this->getStudentSandbox();
 
-                // Periksa apakah ID sudah digunakan
-                $idColumn = $table === 'buku'
-                    ? 'id_buku'
-                    : 'id_pengunjung';
+            // Tentukan kolom ID berdasarkan tabel
+            $idColumn = $table === 'buku'
+                ? 'id_buku'
+                : 'id_pengunjung';
+
+            // Siapkan kumpulan ID untuk validasi
+            $ids = [];
+
+            foreach ($allData as $data) {
 
                 $idValue = $data[$idColumn];
 
+                // Periksa ID duplikat dalam query yang sama
+                if (in_array($idValue, $ids, true)) {
+                    throw new \InvalidArgumentException(
+                        "ID {$idValue} ditulis lebih dari satu kali dalam query."
+                    );
+                }
+
+                $ids[] = $idValue;
+
+                // Periksa ID yang sudah tersimpan di sandbox
                 $existingId = $table === 'buku'
                     ? $sandbox->buku()->where($idColumn, $idValue)->exists()
                     : $sandbox->pengunjung()->where($idColumn, $idValue)->exists();
@@ -820,18 +916,19 @@ class StudentDatabaseController extends Controller
                         "ID {$idValue} sudah ada. Gunakan ID lain."
                     );
                 }
+            }
 
-                // Simpan data ke tabel sesuai sandbox siswa
-                if ($table === 'buku') {
-                    $sandbox->buku()->create($data);
-                } else {
-                    $sandbox->pengunjung()->create($data);
-                }
-            });
+            // Simpan seluruh data ke tabel sesuai sandbox siswa
+            if ($table === 'buku') {
+                $sandbox->buku()->createMany($allData);
+            } else {
+                $sandbox->pengunjung()->createMany($allData);
+            }
+        });
 
             return back()
                 ->withInput()
-                ->with('query_success', '1 data berhasil ditambahkan ke tabel ' . $table . '.');
+                ->with('query_success', count($allData) . ' data berhasil ditambahkan ke tabel ' . $table . '.');
 
         } catch (\InvalidArgumentException $e) {
 
@@ -851,7 +948,7 @@ class StudentDatabaseController extends Controller
     private function handleUpdate(string $query)
     {
         // Pola dasar query UPDATE dengan WHERE opsional
-        $pattern = "~\AUPDATE\s+(buku|pengunjung)\s+SET\s+(.+?)(?:\s+WHERE\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*(=|!=|>=|<=|>|<)\s*('(?:[^']*)'|-?[0-9]+))?\s*;\s*\z~i";
+        $pattern = "~\AUPDATE\s+(buku|pengunjung)\s+SET\s+(.+?)(?:\s+WHERE\s+(.+?))?\s*;\s*\z~i";
 
         if (!preg_match($pattern, $query, $matches)) {
             return back()
@@ -863,14 +960,11 @@ class StudentDatabaseController extends Controller
         $table = strtolower($matches[1]);
         $setInput = trim($matches[2]);
 
-        $whereColumn = isset($matches[3]) && $matches[3] !== ''
-            ? strtolower($matches[3])
+        $whereInput = isset($matches[3]) && $matches[3] !== ''
+            ? trim($matches[3])
             : null;
 
-        $operator = $matches[4] ?? null;
-        $whereValue = $matches[5] ?? null;
-
-        $hasWhere = $whereColumn !== null;
+        $hasWhere = $whereInput !== null;
 
         // Memvalidasi format pasangan kolom dan nilai
         $assignmentPattern = "/\A\s*[a-zA-Z_][a-zA-Z0-9_]*\s*=\s*(?:'[^']*'|-?[0-9]+)(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*\s*=\s*(?:'[^']*'|-?[0-9]+))*\s*\z/";
@@ -974,7 +1068,7 @@ class StudentDatabaseController extends Controller
             if (in_array($column, $textColumns, true) && !$isQuoted) {
                 return back()
                     ->withInput()
-                    ->with('query_error', "Kolom {$column} harus menggunakan tanda petik tunggal.");
+                    ->with('query_error', "Kolom {$column} harus menggunakan tanda petik satu.");
             }
 
             // Kolom angka tidak boleh menggunakan tanda petik
@@ -1017,77 +1111,48 @@ class StudentDatabaseController extends Controller
         }
 
         // Memvalidasi kondisi WHERE jika digunakan
+        $whereExpression = null;
+
         if ($hasWhere) {
-            // Menentukan tanda petik pada nilai WHERE
-            $whereQuoted = str_starts_with($whereValue, "'")
-                && str_ends_with($whereValue, "'");
+            try {
+                // Memecah kondisi WHERE menjadi token
+                $tokens = $this->tokenizeWhereExpression($whereInput);
 
-            // Menghilangkan tanda petik pada nilai WHERE
-            $whereValue = $whereQuoted
-                ? substr($whereValue, 1, -1)
-                : $whereValue;
+                // Memastikan query hanya menggunakan AND atau OR
+                $operators = array_filter(
+                    $tokens,
+                    fn ($token) => in_array(strtoupper($token), ['AND', 'OR'], true)
+                );
 
-            // Memeriksa kolom WHERE
-            if (!in_array($whereColumn, $allowedColumns[$table], true)) {
-                return back()
-                    ->withInput()
-                    ->with('query_error', "Kolom {$whereColumn} tidak ditemukan pada tabel {$table}.");
-            }
+                $uniqueOperators = array_unique(
+                    array_map('strtoupper', $operators)
+                );
 
-            // Validasi nilai WHERE untuk kolom teks
-            if (in_array($whereColumn, $textColumns, true) && !$whereQuoted) {
-                return back()
-                    ->withInput()
-                    ->with('query_error', "Kolom {$whereColumn} harus menggunakan tanda petik tunggal pada kondisi WHERE.");
-            }
-
-            // Kolom teks biasa hanya mendukung operator = dan !=
-            if (
-                in_array($whereColumn, $textColumns, true) &&
-                $whereColumn !== 'tanggal_kunjungan' &&
-                !in_array($operator, ['=', '!='], true)
-            ) {
-                return back()
-                    ->withInput()
-                    ->with('query_error', 'Kolom teks hanya mendukung operator = dan !=.');
-            }
-
-            // Validasi nilai WHERE untuk kolom angka
-            if (in_array($whereColumn, $numberColumns, true) && $whereQuoted) {
-                return back()
-                    ->withInput()
-                    ->with('query_error', "Kolom {$whereColumn} tidak boleh menggunakan tanda petik pada kondisi WHERE.");
-            }
-
-            // Validasi angka pada WHERE
-            if (in_array($whereColumn, $numberColumns, true)) {
-                $isIdColumn = in_array($whereColumn, ['id_buku', 'id_pengunjung'], true);
-
-                $numberPattern = $isIdColumn
-                    ? '/^[1-9]\d*$/'
-                    : '/^\d+$/';
-
-                if (!preg_match($numberPattern, $whereValue)) {
-                    return back()
-                        ->withInput()
-                        ->with(
-                            'query_error',
-                            $isIdColumn
-                                ? "Nilai {$whereColumn} pada WHERE harus berupa angka bulat positif."
-                                : "Nilai {$whereColumn} pada WHERE harus berupa angka bulat nol atau lebih."
-                        );
+                if (count($uniqueOperators) > 1) {
+                    throw new \InvalidArgumentException(
+                        'Kondisi WHERE hanya boleh menggunakan AND atau OR secara terpisah.'
+                    );
                 }
-            }
 
-            // Validasi tanggal pada WHERE
-            if ($whereColumn === 'tanggal_kunjungan') {
-                $date = \DateTime::createFromFormat('!Y-m-d', $whereValue);
+                // Memproses ekspresi WHERE
+                $index = 0;
 
-                if (!$whereQuoted || !$date || $date->format('Y-m-d') !== $whereValue) {
-                    return back()
-                        ->withInput()
-                        ->with('query_error', 'Format tanggal pada WHERE harus YYYY-MM-DD dan menggunakan tanda petik tunggal.');
+                $whereExpression = $this->parseOrExpression(
+                    $tokens,
+                    $index
+                );
+
+                // Memastikan seluruh token sudah diproses
+                if ($index !== count($tokens)) {
+                    throw new \InvalidArgumentException(
+                        'Format kondisi WHERE belum sesuai.'
+                    );
                 }
+
+            } catch (\InvalidArgumentException $e) {
+                return back()
+                    ->withInput()
+                    ->with('query_error', $e->getMessage());
             }
         }
 
@@ -1102,9 +1167,8 @@ class StudentDatabaseController extends Controller
             $updatedCount = DB::transaction(function () use (
                 $table,
                 $hasWhere,
-                $whereColumn,
-                $operator,
-                $whereValue,
+                $whereExpression,
+                $allowedColumns,
                 $updateData
             ) {
                 // Mengambil sandbox siswa yang sedang login
@@ -1119,7 +1183,11 @@ class StudentDatabaseController extends Controller
                 $matchingQuery = clone $dataQuery;
 
                 if ($hasWhere) {
-                    $matchingQuery->where($whereColumn, $operator, $whereValue);
+                    $this->applyWhereExpression(
+                        $matchingQuery,
+                        $whereExpression,
+                        $allowedColumns[$table]
+                    );
                 }
 
                 $matchingData = $matchingQuery
@@ -1172,7 +1240,11 @@ class StudentDatabaseController extends Controller
                 $updateQuery = clone $dataQuery;
 
                 if ($hasWhere) {
-                    $updateQuery->where($whereColumn, $operator, $whereValue);
+                    $this->applyWhereExpression(
+                        $updateQuery,
+                        $whereExpression,
+                        $allowedColumns[$table]
+                    );
                 }
 
                 return $updateQuery->update($updateData);
