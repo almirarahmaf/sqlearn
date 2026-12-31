@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Level;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -220,5 +222,31 @@ class CourseController extends Controller
             ->get();
 
         return view('siswa-course-detail', compact('course', 'levels'));
+    }
+
+    // Menampilkan detail level untuk siswa
+    public function showLevelSiswa(Course $course, Level $level)
+    {
+        // Siswa hanya boleh mengakses course yang sudah dipublikasikan
+        abort_if($course->status !== 'published', 404);
+
+        // Memastikan level merupakan bagian dari course
+        abort_if($level->course_id !== $course->id, 404);
+
+        // Mengambil data badge dan jumlah misi
+        $level->load('badge');
+        $level->loadCount('missions');
+
+        // Mengambil daftar misi beserta jumlah challenge
+        $missions = $level->missions()
+            ->withCount('challenges')
+            ->orderBy('order')
+            ->get();
+
+        return view('siswa-level-detail', compact(
+            'course',
+            'level',
+            'missions'
+        ));
     }
 }

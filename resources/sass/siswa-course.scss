@@ -621,6 +621,14 @@
                         margin-bottom: 10px;
                     }
 
+                    .description{
+                        display: -webkit-box;
+                        -webkit-box-orient: vertical;
+                        -webkit-line-clamp: 2;
+                        line-clamp: 2;
+                        overflow: hidden;
+                    }
+
                     .level-mission {
                         display: inline-flex;
                         align-items: center;
@@ -630,6 +638,31 @@
                         font-weight: 600;
                     }
                 }
+            }
+        }
+
+        .btn-start-level {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 18px;
+            margin-top: 15px;
+
+            background: #162660;
+            color: #fff;
+            border-radius: 10px;
+
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: #2878C8;
+                color: #fff;
+                transform: translateY(-2px);
             }
         }
     }

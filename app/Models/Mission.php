@@ -35,4 +35,9 @@ class Mission extends Model
     {
         return $this->hasMany(MissionContent::class)->orderBy('order');
     }
+
+    public function studentProgress(): HasMany
+    {
+        return $this->hasMany(StudentMissionProgress::class);
+    }
 }

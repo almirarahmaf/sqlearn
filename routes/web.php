@@ -322,6 +322,10 @@ Route::middleware(['auth', 'profile.completed', 'role:siswa'])->group(function (
     // Detail course siswa (lihat course)
     Route::get('/siswa/course/{course}', [CourseController::class, 'showSiswa'])
         ->name('siswa.detail.course');
+
+    // Detail level siswa
+    Route::get('/siswa/course/{course}/level/{level}', [CourseController::class, 'showLevelSiswa'])
+        ->name('siswa.detail.level');
   
     // Menampilkan halaman sql editor
     Route::get('/siswa/editor', [StudentDatabaseController::class, 'editor'])

@@ -91,7 +91,7 @@
             @csrf
 
             <button type="submit" class="sidebar-link">
-                <i class="bi bi-box-arrow-right"></i>
+                <i class="bi bi-box-arrow-left"></i>
                 <span>Keluar</span>
             </button>
         </form>

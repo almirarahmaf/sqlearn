@@ -73,14 +73,27 @@
 
                             <h6>{{ $level->title }}</h6>
 
-                            <p>
-                                {{ $level->description ?: 'Siap untuk memulai petualangan belajar di level ini?' }}
-                            </p>
+                            <div class="description">
+                                <p>
+                                    {{ $level->description ?: 'Siap untuk memulai petualangan belajar di level ini?' }}
+                                </p>
+                            </div>
 
                             <span class="level-mission">
                                 <i class="bi bi-flag-fill"></i>
                                 {{ $level->missions_count }} Misi
                             </span>
+
+                            {{-- Tombol Mulai Level --}}
+                            <a href="{{ route('siswa.detail.level', [
+                                'course' => $course->id,
+                                'level' => $level->id
+                            ]) }}" class="btn-start-level">
+
+                                Mulai Level
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
                         </div>
 
                     </div>

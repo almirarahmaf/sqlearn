@@ -1,0 +1,758 @@
+.siswa-learning-section {
+    min-height: 100vh;
+    background: #E9ECF9;
+    font-family: 'Poppins', sans-serif;
+    color: #162660;
+
+
+    // TOPBAR
+    .learning-topbar {
+        position: sticky;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        width: 100%;
+        height: 70px;
+        padding: 0;
+
+        background: #1B285F;
+        color: #fff;
+
+        box-shadow: 0 3px 12px rgba(10, 20, 60, 0.12);
+    }
+
+
+    /* Logo */
+
+    .learning-logo-area {
+        width: 250px;
+        min-width: 250px;
+        height: 100%;
+        padding: 0 25px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .learning-logo {
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 25px;
+        font-weight: 700;
+
+        h4 {
+            margin: 0;
+            font-size: inherit;
+            font-weight: inherit;
+        }
+
+        span {
+            color: #70B7FF;
+        }
+    }
+
+
+    /* Progress Pembelajaran */
+
+    .learning-progress {
+        flex: 1;
+        min-width: 0;
+        padding: 0 25px;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+
+        span {
+            font-size: 12px;
+            color: #E1E7FF;
+            white-space: nowrap;
+        }
+    }
+
+    .learning-progress-bar {
+        width: 180px;
+        height: 8px;
+        flex-shrink: 0;
+
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .learning-progress-fill {
+        width: 0%;
+        height: 100%;
+
+        background: linear-gradient(90deg, #70B7FF, #A5E5FF);
+        border-radius: inherit;
+    }
+
+
+    /* Informasi Siswa */
+
+    .learning-user-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-right: 25px;
+        flex-shrink: 0;
+    }
+
+
+    /* Badge Level */
+
+    .learning-level-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+
+        padding: 5px 11px;
+
+        color: #C6A5FF;
+        background: rgba(157, 100, 255, 0.10);
+        border: 1px solid rgba(180, 130, 255, 0.65);
+        border-radius: 50px;
+
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+
+        transition: all 0.2s ease;
+
+        i {
+            font-size: 13px;
+        }
+    }
+
+
+    /* Badge XP */
+
+    .learning-xp-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+
+        padding: 5px 11px;
+
+        color: #83FFD0;
+        background: rgba(35, 255, 177, 0.08);
+        border: 1px solid rgba(35, 255, 177, 0.55);
+        border-radius: 50px;
+
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+
+        transition: all 0.2s ease;
+
+        i {
+            font-size: 13px;
+        }
+    }
+
+
+    /* Avatar */
+
+    .learning-avatar {
+        width: 38px;
+        height: 38px;
+        margin-left: 8px;
+
+        flex-shrink: 0;
+        overflow: hidden;
+
+        border-radius: 50%;
+        background: rgba(112, 183, 255, 0.12);
+        border: 1.5px solid #70B7FF;
+
+        box-shadow:
+            0 0 6px rgba(112, 183, 255, 0.35),
+            0 0 12px rgba(112, 183, 255, 0.12);
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+
+    /* Tombol Sidebar Mobile */
+
+    .learning-sidebar-toggle {
+        display: none;
+
+        width: 30px;
+        height: 30px;
+
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 10px;
+
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+
+    /* =====================================
+       MAIN LAYOUT
+    ===================================== */
+
+    .learning-layout {
+        display: flex;
+        min-height: calc(100vh - 70px);
+    }
+
+
+    /* =====================================
+       SIDEBAR
+    ===================================== */
+
+    .learning-sidebar {
+        width: 250px;
+        min-width: 250px;
+
+        display: flex;
+        flex-direction: column;
+
+        padding: 22px 16px 18px;
+
+        background: #1B285F;
+        color: #fff;
+    }
+
+    .learning-sidebar-header {
+        margin-bottom: 28px;
+
+        span {
+            font-size: 11px;
+            color: #C7D2FF;
+        }
+
+        h5 {
+            margin: 5px 0 0;
+
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.5;
+
+            color: #fff;
+        }
+    }
+
+
+    /* Navigasi */
+
+    .learning-navigation {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .learning-nav-link {
+        display: flex;
+        align-items: center;
+
+        padding: 5px 10px;
+        border-radius: 9px;
+
+        color: #E2E8FF;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+
+        transition: 0.2s;
+
+        &:hover,
+        &.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+    }
+
+
+    /* =====================================
+       MISSION DROPDOWN
+    ===================================== */
+
+    .learning-mission-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .learning-mission-title {
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+    }
+
+    .learning-menu-heading {
+        width: 100%;
+        padding: 5px 10px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        border: none;
+        border-radius: 9px;
+        background: transparent;
+
+        color: #E2E8FF;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        span {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .mission-chevron {
+            transition: transform 0.25s ease;
+        }
+
+        &.collapsed .mission-chevron {
+            transform: rotate(-90deg);
+        }
+    }
+
+    .learning-mission-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+
+        padding-left: 18px;
+
+        max-height: 500px;
+        overflow: hidden;
+        opacity: 1;
+
+        transition:
+            max-height 0.3s ease,
+            opacity 0.3s ease;
+
+        &.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+        
+    }
+
+    .learning-mission-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+
+        padding: 5px 10px;
+        border-radius: 9px;
+
+        color: #E2E8FF;
+        font-size: 13px;
+
+        transition: 0.2s;
+
+        &:hover,
+        &:active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+    }
+
+    .mission-status-icon {
+        font-size: 13px;
+    }
+
+    .learning-empty-mission {
+        color: #AEBBE8;
+        font-size: 11px;
+    }
+
+
+    /* =====================================
+       SIDEBAR FOOTER
+    ===================================== */
+
+    .learning-sidebar-footer {
+        margin-top: auto;
+        padding-top: 30px;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 5px 10px;
+            border-radius: 9px;
+
+            color: red;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.2s ease;
+
+            &:hover,
+            &:active {
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+            }
+        }
+    }
+
+
+    /* =====================================
+       SIDEBAR OVERLAY
+    ===================================== */
+
+    .learning-sidebar-overlay {
+        display: none;
+    }
+
+
+    /* =====================================
+       MAIN CONTENT
+    ===================================== */
+
+    .learning-main-content {
+        flex: 1;
+        min-width: 0;
+        padding: 35px 30px;
+    }
+
+    .learning-content-wrapper {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+
+        background: #fff;
+        border-radius: 5px;
+        overflow: hidden;
+
+        box-shadow: 0 3px 12px rgba(22, 38, 96, 0.05);
+    }
+
+    .learning-content-header {
+        padding: 15px 22px;
+
+        background: linear-gradient(
+            110deg,
+            #26366F,
+            #493477
+        );
+
+        border-bottom: 1px solid rgba(180, 130, 255, 0.2);
+
+        h6 {
+            margin: 0;
+
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+    }
+
+    .learning-content-body {
+        padding: 28px 30px;
+
+        color: #27345E;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .learning-description {
+        margin-bottom: 30px;
+    }
+
+    .learning-objectives {
+        margin-bottom: 10px;
+
+        h6 {
+            margin-bottom: 15px;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+    }
+
+    .learning-objective-content {
+        line-height: 1.8;
+    }
+
+    .learning-bottom-bar {
+        position: fixed;
+        bottom: 0;
+        left: 250px;
+        width: calc(100% - 250px);
+        min-height: 68px;
+        padding: 12px 30px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        background: transparent;
+        border: none;
+        box-shadow: none;
+
+        z-index: 1000;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .learning-prev-btn {
+            color: #26366F;
+            background: #FFFFFF;
+            border: 1px solid rgba(38, 54, 111, 0.2);
+
+            &:hover {
+                background: #F1F3FA;
+            }
+        }
+
+        .learning-next-btn {
+            color: #FFFFFF;
+            background: #26366F;
+            border: 1px solid #26366F;
+
+            &:hover {
+                background: #374B91;
+            }
+        }
+    }
+
+    .learning-main-content {
+        padding-bottom: 100px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .siswa-learning-section {
+
+        .learning-logo-area {
+            width: 220px;
+            min-width: 220px;
+        }
+
+        .learning-sidebar {
+            width: 220px;
+            min-width: 220px;
+        }
+
+        .learning-main-content {
+            padding: auto 20px;
+        }
+
+        .learning-progress {
+            padding: 0 18px;
+        }
+
+        .learning-progress-bar {
+            width: 100px;
+        }
+
+    }
+
+}
+
+
+/* =========================================
+   TABLET & MOBILE
+========================================= */
+
+@media (max-width: 767.98px) {
+
+    .siswa-learning-section {
+
+        /* TOPBAR */
+        .learning-topbar {
+            width: 100%;
+            height: 70px;
+            min-height: 70px;
+
+            padding: 0 25px;
+            box-sizing: border-box;
+
+            gap: 10px;
+        }
+
+        .learning-logo-area {
+            width: auto;
+            min-width: auto;
+            flex: 0 0 auto;
+
+            padding: 0;
+            border: none;
+            gap: 20px;
+        }
+
+        .learning-sidebar-toggle {
+            display: flex;
+        }
+
+        /* PROGRESS DISEMBUNYIKAN */
+        .learning-progress {
+            display: none;
+        }
+
+        /* USER INFO */
+        .learning-user-info {
+            margin-left: auto;
+            padding-right: 0;
+            flex-shrink: 0;
+        }
+
+        .learning-avatar {
+            margin-left: 0;
+            flex-shrink: 0;
+        }
+
+        /* SIDEBAR */
+        .learning-layout {
+            flex-direction: row;
+        }
+
+        .learning-sidebar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            bottom: 0;
+
+            width: 270px;
+            min-width: 270px;
+            height: auto;
+
+            overflow-y: auto;
+            box-sizing: border-box;
+
+            z-index: 1100;
+
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+
+            box-shadow: 5px 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .learning-sidebar.show {
+            transform: translateX(0);
+        }
+
+        /* OVERLAY */
+        .learning-sidebar-overlay {
+            display: block;
+
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            background: rgba(10, 20, 50, 0.4);
+
+            z-index: 1050;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: 0.3s;
+        }
+
+        .learning-sidebar-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* MAIN CONTENT */
+        .learning-main-content {
+            width: 100%;
+            padding: 20px 25px;
+            box-sizing: border-box;
+        }
+
+        .learning-content-body {
+            padding: 22px 18px;
+        }
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    .siswa-learning-section {
+        .learning-topbar {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .learning-logo-area {
+            gap: 10px;
+            padding: 0px;
+        }
+
+        .learning-avatar {
+            margin-right: 10px;
+        }
+
+        .learning-sidebar-toggle {
+            width: 28px;
+            height: 28px;
+        }
+
+        .learning-bottom-bar {
+            min-height: 62px;
+            padding: 10px 15px;
+
+            a {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+        }
+    }
+}

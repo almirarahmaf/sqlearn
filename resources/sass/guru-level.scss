@@ -105,6 +105,14 @@
             line-height: 1.6;
             margin-bottom: 0;
         }
+
+        .description{
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
+        }
     }
 
     .level-card-actions {

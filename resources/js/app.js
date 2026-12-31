@@ -882,3 +882,62 @@ document.querySelectorAll('.learning-map').forEach(map => {
 
     window.addEventListener('resize', drawLearningPath);
 });
+
+// Toggle dan dropdown siswa
+document.addEventListener('DOMContentLoaded', function () {
+
+    // =========================================
+    // SIDEBAR TOGGLE
+    // =========================================
+
+    const sidebarToggle = document.getElementById('learningSidebarToggle');
+    const sidebar = document.querySelector('.learning-sidebar');
+    const sidebarOverlay = document.getElementById('learningSidebarOverlay');
+
+    if (sidebarToggle && sidebar && sidebarOverlay) {
+
+        function toggleSidebar() {
+            const isOpen = sidebar.classList.toggle('show');
+
+            sidebarOverlay.classList.toggle('show', isOpen);
+            sidebarToggle.setAttribute('aria-expanded', isOpen);
+
+            sidebarToggle.innerHTML = isOpen
+                ? '<i class="bi bi-x-lg"></i>'
+                : '<i class="bi bi-list"></i>';
+        }
+
+        sidebarToggle.addEventListener('click', toggleSidebar);
+
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && sidebar.classList.contains('show')) {
+                toggleSidebar();
+            }
+        });
+    }
+
+
+    // =========================================
+    // MISSION DROPDOWN
+    // =========================================
+
+    const missionToggle = document.getElementById('learningMissionToggle');
+    const missionList = document.getElementById('learningMissionList');
+
+    if (missionToggle && missionList) {
+
+        missionToggle.addEventListener('click', function () {
+
+            const isOpen = missionToggle.getAttribute('aria-expanded') === 'true';
+
+            missionToggle.setAttribute('aria-expanded', !isOpen);
+
+            missionToggle.classList.toggle('collapsed', isOpen);
+            missionList.classList.toggle('collapsed', isOpen);
+
+        });
+    }
+
+});

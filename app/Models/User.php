@@ -67,4 +67,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(EvaluationAttempt::class);
     }
+
+    // Relasi ke progres misi setiap siswa
+    public function missionProgress(): HasMany
+    {
+        return $this->hasMany(StudentMissionProgress::class);
+    }
 }

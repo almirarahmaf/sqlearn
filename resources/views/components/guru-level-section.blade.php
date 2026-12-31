@@ -40,9 +40,11 @@
                 <div class="level-card-body">
                     <h6>{{ $level->title }}</h6>
 
-                    <p>
-                        {{ $level->description ?: 'Belum ada deskripsi level.' }}
-                    </p>
+                    <div class="description">
+                        <p>
+                            {{ $level->description ?: 'Belum ada deskripsi level.' }}
+                        </p>
+                    </div>
                 </div>
 
                 {{-- Actions --}}
