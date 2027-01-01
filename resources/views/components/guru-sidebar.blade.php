@@ -15,7 +15,7 @@
         <div class="sidebar-group">
             <p class="sidebar-heading">UTAMA</p>
 
-            <a href="{{ route('dashboard.guru') }}"
+            <a href="{{ route('siswa.detail.level', ['course' => $course->id, 'level' => $level->id]) }}">
                 class="sidebar-link {{ request()->routeIs('dashboard.guru') ? 'active' : '' }}">
                 <i class="bi bi-grid"></i>
                 <span>Dashboard</span>

@@ -4,10 +4,25 @@
 
 @section('content')
 
-    {{-- Navbar --}}
-    {{-- @include('components.siswa-navbar') --}}
+    <section class="siswa-learning-section">
 
-    {{-- Course Content --}}
-    @include('components.siswa-level-detail-section')
+        {{-- Topbar --}}
+        @include('components.siswa-learning.topbar')
+
+        {{-- Layout Pembelajaran --}}
+        <div class="learning-layout">
+
+            {{-- Sidebar --}}
+            @include('components.siswa-learning.sidebar')
+
+            {{-- Konten Utama --}}
+            @include('components.siswa-level-detail-section')
+
+        </div>
+
+        {{-- Bottom Bar --}}
+        @include('components.siswa-learning.bottom-bar')
+
+    </section>
     
 @endsection
